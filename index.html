@@ -647,9 +647,21 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="container" style="position:relative;">
     <h1>🔒 Gear Locker</h1>
     <p style="color:#aaa;font-size:0.9rem;">Airsoft home storage and organization guide with a persistent checklist.</p>
+
+    <!-- Sign-in (shown until you're logged in; the database only answers to your account) -->
+    <div id="authScreen" class="card hidden" style="max-width:380px;margin:40px auto;">
+      <h2 style="margin-top:0;">Sign in</h2>
+      <p style="color:#aaa;font-size:0.9rem;margin-bottom:16px;">You stay signed in on this device.</p>
+      <div class="form-group"><input type="email" id="authEmail" placeholder="Email" autocomplete="username" /></div>
+      <div class="form-group"><input type="password" id="authPassword" placeholder="Password" autocomplete="current-password" /></div>
+      <button id="authSignIn">Sign in</button>
+      <button class="btn-secondary" id="authForgot">Forgot password?</button>
+      <p id="authErr" style="color:#f87171;font-size:0.85rem;min-height:1.2em;margin-top:10px;"></p>
+    </div>
+    <button class="btn-secondary hidden" id="signOutBtn" style="width:auto;padding:6px 12px;font-size:0.8rem;position:absolute;top:16px;right:16px;">Sign out</button>
 
     <div id="errorBox" class="error hidden"></div>
     <div id="successBox" class="success hidden"></div>
@@ -1060,7 +1072,7 @@
         const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${id}`, {
           method: "DELETE",
           headers: {
-            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+            "Authorization": `Bearer ${await authToken()}`,
             "apikey": SUPABASE_ANON_KEY,
           },
         });
@@ -1084,7 +1096,7 @@
       const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=in.(${list})`, {
         method: "DELETE",
         headers: {
-          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+          "Authorization": `Bearer ${await authToken()}`,
           "apikey": SUPABASE_ANON_KEY,
         },
       });
@@ -1102,7 +1114,7 @@
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+          "Authorization": `Bearer ${await authToken()}`,
           "apikey": SUPABASE_ANON_KEY,
           "Prefer": "return=minimal",
         },
@@ -1146,7 +1158,7 @@
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+            "Authorization": `Bearer ${await authToken()}`,
             "apikey": SUPABASE_ANON_KEY,
             // Without this, PostgREST returns an empty body and response.json() throws
             // even though the row was saved.
@@ -1171,7 +1183,7 @@
       try {
         const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*&${query}`, {
           headers: {
-            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+            "Authorization": `Bearer ${await authToken()}`,
             "apikey": SUPABASE_ANON_KEY,
           },
         });
@@ -2134,9 +2146,86 @@
       initGearToolbar();
     }
 
-    // Initialize app
-    initImportFlow();
-    initMainApp();
+    // ---------------------------------------------------------------
+    // Sign-in. Supabase's library handles the session (remembered per
+    // device, refreshed automatically); every database call sends your
+    // own access token, so row security only returns your rows.
+    // ---------------------------------------------------------------
+    let sb = null;
+    let appStarted = false;
+    const APP_URL = location.origin + location.pathname;
+
+    async function authToken() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) { showSignIn(); throw new Error("Signed out — please sign in again."); }
+      return session.access_token;
+    }
+
+    function showSignIn() {
+      document.getElementById("authScreen").classList.remove("hidden");
+      document.getElementById("signOutBtn").classList.add("hidden");
+      document.getElementById("mainApp").classList.add("hidden");
+      document.getElementById("importFlow").classList.add("hidden");
+    }
+
+    function startApp() {
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("signOutBtn").classList.remove("hidden");
+      if (appStarted) return;
+      appStarted = true;
+      initImportFlow();   // a shared ?url= waits here until you've signed in
+      initMainApp();
+    }
+
+    async function signIn() {
+      const err = document.getElementById("authErr");
+      err.textContent = "";
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      if (!email || !password) { err.textContent = "Enter your email and password."; return; }
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) err.textContent = error.message;
+    }
+
+    async function setNewPassword() {
+      for (;;) {
+        const pw = prompt("Choose a new password (at least 8 characters):");
+        if (pw == null) return;
+        if (pw.length < 8) { alert("At least 8 characters, please."); continue; }
+        const { error } = await sb.auth.updateUser({ password: pw });
+        if (error) { alert("Couldn't update: " + error.message); continue; }
+        showSuccess("Password updated");
+        return;
+      }
+    }
+
+    function boot() {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      document.getElementById("authSignIn").addEventListener("click", signIn);
+      document.getElementById("authPassword").addEventListener("keydown", e => { if (e.key === "Enter") signIn(); });
+      document.getElementById("authForgot").addEventListener("click", async () => {
+        const email = document.getElementById("authEmail").value.trim();
+        const err = document.getElementById("authErr");
+        if (!email) { err.textContent = "Enter your email above first."; return; }
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: APP_URL });
+        err.textContent = error ? error.message : "Check your email for a reset link. Open it on this device.";
+      });
+      document.getElementById("signOutBtn").addEventListener("click", async () => {
+        await sb.auth.signOut();
+        location.reload();
+      });
+      sb.auth.onAuthStateChange((event, session) => {
+        if (event === "PASSWORD_RECOVERY") setTimeout(setNewPassword, 300);
+        if (session) startApp(); else if (!appStarted) showSignIn();
+      });
+      sb.auth.getSession().then(({ data: { session } }) => session ? startApp() : showSignIn());
+    }
+
+    const sbScript = document.createElement("script");
+    sbScript.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+    sbScript.onload = boot;
+    sbScript.onerror = () => showError("Could not load the sign-in library. Check your connection and reload.");
+    document.head.appendChild(sbScript);
   </script>
 </body>
 </html>
