@@ -89,6 +89,8 @@
       color: #e0e0e0;
     }
     .hidden { display: none; }
+    select.field-missing { border-color: #ef4444; }
+    .field-error { color: #f87171; font-size: 0.85rem; margin: 6px 0 0; }
     .error {
       background: #ef4444;
       color: #fff;
@@ -709,8 +711,9 @@
         </div>
 
         <div class="form-group">
-          <label for="importCategory">Category</label>
+          <label for="importCategory">Category *</label>
           <select id="importCategory">
+            <option value="" disabled selected>— Choose a category —</option>
             <option value="replica">Replica</option>
             <option value="magazine">Magazine</option>
             <option value="holster">Holster</option>
@@ -721,6 +724,7 @@
             <option value="accessory">Accessory</option>
             <option value="other">Other</option>
           </select>
+          <p id="importCategoryError" class="field-error hidden" role="alert">Pick a category before saving.</p>
         </div>
 
         <div id="importOwnedExtras" class="hidden">
@@ -775,8 +779,9 @@
             <input type="text" id="gearName" placeholder="Item name" />
           </div>
           <div class="form-group">
-            <label for="gearCategory">Category</label>
+            <label for="gearCategory">Category *</label>
             <select id="gearCategory">
+              <option value="" disabled selected>— Choose a category —</option>
               <option value="replica">Replica</option>
               <option value="magazine">Magazine</option>
               <option value="holster">Holster</option>
@@ -787,6 +792,7 @@
               <option value="accessory">Accessory</option>
               <option value="other">Other</option>
             </select>
+            <p id="gearCategoryError" class="field-error hidden" role="alert">Pick a category before saving.</p>
           </div>
           <div class="form-group">
             <label for="gearCollection">Type / Collection (optional)</label>
@@ -848,8 +854,9 @@
             <input type="text" id="shopName" placeholder="Item name" />
           </div>
           <div class="form-group">
-            <label for="shopCategory">Category</label>
+            <label for="shopCategory">Category *</label>
             <select id="shopCategory">
+              <option value="" disabled selected>— Choose a category —</option>
               <option value="replica">Replica</option>
               <option value="magazine">Magazine</option>
               <option value="holster">Holster</option>
@@ -862,6 +869,7 @@
               <option value="accessory">Accessory</option>
               <option value="other">Other</option>
             </select>
+            <p id="shopCategoryError" class="field-error hidden" role="alert">Pick a category before saving.</p>
           </div>
           <div class="form-group">
             <label for="shopPriority">Priority</label>
@@ -1029,6 +1037,26 @@
       box.classList.remove("hidden");
       setTimeout(() => box.classList.add("hidden"), 5000);
     }
+
+    // Category has no default: an untouched dropdown used to save as "replica".
+    // The message sits under the dropdown because the error box is at the top of
+    // the page, out of sight when you tap Save.
+    function requireCategory(selectId) {
+      const select = document.getElementById(selectId);
+      if (select.value) return select.value;
+      select.classList.add("field-missing");
+      document.getElementById(selectId + "Error").classList.remove("hidden");
+      select.focus({ preventScroll: true });
+      select.scrollIntoView({ block: "center" });
+      return null;
+    }
+
+    ["importCategory", "gearCategory", "shopCategory"].forEach(id => {
+      document.getElementById(id).addEventListener("change", e => {
+        e.target.classList.remove("field-missing");
+        document.getElementById(id + "Error").classList.add("hidden");
+      });
+    });
 
     function hideAllTabs() {
       document.getElementById("gearTab").classList.add("hidden");
@@ -1301,7 +1329,6 @@
         return;
       }
 
-      const category = document.getElementById("importCategory").value;
       const brand = document.getElementById("importBrand").value.trim();
       const notes = document.getElementById("importNotes").value.trim();
 
@@ -1316,6 +1343,9 @@
         showError("Please enter a title.");
         return;
       }
+
+      const category = requireCategory("importCategory");
+      if (!category) return;
 
       const commonData = {
         source_url: importedUrl,
@@ -1993,9 +2023,11 @@
           showError("Please enter a name.");
           return;
         }
+        const category = requireCategory("gearCategory");
+        if (!category) return;
         const gearData = {
           name,
-          category: document.getElementById("gearCategory").value,
+          category,
           brand: document.getElementById("gearBrand").value.trim() || null,
           notes: document.getElementById("gearNotes").value.trim() || null,
           collection: document.getElementById("gearCollection").value.trim() || null,
@@ -2007,6 +2039,7 @@
           await saveToSupabase("gear_items", gearData);
           showSuccess("✅ Gear item saved!");
           document.getElementById("gearName").value = "";
+          document.getElementById("gearCategory").value = "";
           document.getElementById("gearBrand").value = "";
           document.getElementById("gearNotes").value = "";
           document.getElementById("gearPrice").value = "";
@@ -2038,9 +2071,11 @@
           showError("Please enter a name.");
           return;
         }
+        const category = requireCategory("shopCategory");
+        if (!category) return;
         const shopData = {
           name,
-          category: document.getElementById("shopCategory").value,
+          category,
           priority: document.getElementById("shopPriority").value,
           estimated_cost: document.getElementById("shopEstCost").value ? parseFloat(document.getElementById("shopEstCost").value) : null,
           reason: document.getElementById("shopReason").value.trim() || null,
@@ -2051,6 +2086,7 @@
           await saveToSupabase("shopping_items", shopData);
           showSuccess("✅ Item saved!");
           document.getElementById("shopName").value = "";
+          document.getElementById("shopCategory").value = "";
           document.getElementById("shopEstCost").value = "";
           document.getElementById("shopReason").value = "";
           document.getElementById("shopUrl").value = "";
