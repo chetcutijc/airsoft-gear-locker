@@ -2,974 +2,526 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4a5528" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1f2411" media="(prefers-color-scheme: dark)" />
   <title>Gear Locker</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0a0a0a;
-      color: #e0e0e0;
-      margin: 0;
-      padding: 0;
-      line-height: 1.5;
-    }
-    .container {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-    h1, h2 {
-      color: #4ade80;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.25rem; margin-top: 24px; }
-    .header-summary {
-      font-size: 0.85rem;
-      color: #aaa;
-      font-weight: normal;
-      text-align: right;
-    }
-    .header-summary-value {
-      display: block;
-      color: #4ade80;
-      font-weight: 600;
-      font-size: 1rem;
-    }
-    .card {
-      background: #1a1a1a;
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .form-group {
-      margin-bottom: 12px;
-    }
-    label {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 0.9rem;
-      color: #aaa;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px;
-      background: #2a2a2a;
-      border: 1px solid #3a3a3a;
-      border-radius: 6px;
-      color: #e0e0e0;
-      font-size: 1rem;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: #4ade80;
-    }
-    button {
-      background: #4ade80;
-      color: #0a0a0a;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 6px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      width: 100%;
-      margin-top: 8px;
-    }
-    button:disabled {
-      background: #555;
-      cursor: not-allowed;
-    }
-    .btn-secondary {
-      background: #3a3a3a;
-      color: #e0e0e0;
-    }
-    .hidden { display: none; }
-    select.field-missing { border-color: #ef4444; }
-    .field-error { color: #f87171; font-size: 0.85rem; margin: 6px 0 0; }
-    .error {
-      background: #ef4444;
-      color: #fff;
-      padding: 12px;
-      border-radius: 6px;
-      margin-bottom: 16px;
-    }
-    .success {
-      background: #22c55e;
-      color: #fff;
-      padding: 12px;
-      border-radius: 6px;
-      margin-bottom: 16px;
-    }
-    .nav-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .nav-tab {
-      flex: 1;
-      padding: 10px;
-      background: #2a2a2a;
-      border: 1px solid #3a3a3a;
-      border-radius: 6px;
-      text-align: center;
-      cursor: pointer;
-      color: #aaa;
-    }
-    .nav-tab.active {
-      background: #4ade80;
-      color: #0a0a0a;
-      border-color: #4ade80;
-    }
-    .item-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .item-list li {
-      background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 100%);
-      padding: 0;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: stretch;
-      gap: 0;
-      border: 1px solid #333;
-      overflow: hidden;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      cursor: pointer;
-    }
-    .item-list li:hover {
-      border-color: #4ade80;
-      box-shadow: 0 0 12px rgba(74, 222, 128, 0.1);
-    }
-    .item-list li.purchased-item {
-      opacity: 0.7;
-    }
-    .item-image-wrapper {
-      display: flex;
-      gap: 12px;
-      align-items: stretch;
-      width: 100%;
-      padding: 12px;
-    }
-    .item-image {
-      width: 70px;
-      height: 70px;
-      object-fit: cover;
-      border-radius: 6px;
-      flex-shrink: 0;
-      background: #0a0a0a;
-    }
-    .item-content {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-width: 0;
-    }
-    .item-list .item-name {
-      font-weight: 600;
-      color: #e0e0e0;
-      font-size: 1rem;
-      margin: 0;
-    }
-    .item-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-      flex-wrap: wrap;
-    }
-    .category-badge {
-      display: inline-block;
-      background: #333;
-      color: #aaa;
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .status-badge {
-      display: inline-block;
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .status-badge.wishlist {
-      background: rgba(251, 191, 36, 0.15);
-      color: #fbbf24;
-    }
-    .status-badge.researching {
-      background: rgba(59, 130, 246, 0.15);
-      color: #60a5fa;
-    }
-    .status-badge.purchased {
-      background: rgba(74, 222, 128, 0.15);
-      color: #86efac;
-    }
-    .item-price {
-      color: #4ade80;
-      font-weight: 600;
-      font-size: 1.05rem;
-      margin-left: auto;
-      white-space: nowrap;
-    }
-    .item-list .item-meta {
-      font-size: 0.85rem;
-      color: #aaa;
-      margin-top: 4px;
-    }
-    .item-actions {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 8px 8px 0;
-      flex-shrink: 0;
-    }
-    .delete-btn, .purchase-btn {
-      border: none;
-      padding: 8px 12px;
-      border-radius: 4px;
-      font-size: 1.2rem;
-      cursor: pointer;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s;
-      width: auto;
-      min-width: 36px;
-      height: 36px;
-      line-height: 1;
-      margin: 0;
-    }
-    .delete-btn {
-      background: #ef4444;
-      color: #fff;
-    }
-    .delete-btn:hover {
-      background: #dc2626;
-    }
-    .purchase-btn {
-      background: #4ade80;
-      color: #0a0a0a;
-      font-weight: 700;
-    }
-    .purchase-btn:hover {
-      background: #22c55e;
-    }
-    .summary-card {
-      background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 100%);
-      border: 1px solid #333;
-      border-radius: 8px;
-      padding: 20px;
-      margin-top: 16px;
-    }
-    .summary-card .summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 12px 0;
-    }
-    .summary-card .summary-label {
-      color: #aaa;
-      font-size: 0.9rem;
-    }
-    .summary-highlight {
-      color: #4ade80;
-      font-weight: 700;
-      font-size: 1.6rem;
-    }
-    .shopping-summary {
-      background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 100%);
-      border: 1px solid #333;
-      border-radius: 8px;
-      padding: 20px;
-      margin-top: 16px;
-    }
-    .shopping-summary p {
-      margin: 8px 0;
-      color: #aaa;
-      font-size: 0.9rem;
-    }
-    .shopping-summary .summary-highlight {
-      color: #4ade80;
-      font-weight: 700;
-      font-size: 1.8rem;
-      margin-top: 4px;
-    }
-    .preview-box {
-      background: #2a2a2a;
-      border: 1px solid #3a3a3a;
-      border-radius: 6px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .preview-box img {
-      max-width: 100%;
-      border-radius: 6px;
-      margin-top: 8px;
-    }
-    .classification-group {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .classification-btn {
-      flex: 1;
-      padding: 12px;
-      background: #2a2a2a;
-      border: 1px solid #3a3a3a;
-      border-radius: 6px;
-      text-align: center;
-      cursor: pointer;
-      color: #aaa;
-    }
-    .classification-btn.selected {
-      background: #4ade80;
-      color: #0a0a0a;
-      border-color: #4ade80;
-    }
-    .loading {
-      text-align: center;
-      padding: 20px;
-      color: #aaa;
-    }
-    .type-btn {
-      background: #2a2a2a;
-      border: 1px solid #3a3a3a;
-      border-radius: 6px;
-      color: #aaa;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .type-btn:hover {
-      border-color: #4ade80;
-    }
-    .type-btn-active {
-      background: #4ade80;
-      color: #0a0a0a;
-      border-color: #4ade80;
-    }
-    .import-type-btn {
-      background: #2a2a2a;
-      border: 1px solid #3a3a3a;
-      border-radius: 6px;
-      color: #aaa;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .import-type-btn:hover {
-      border-color: #4ade80;
-    }
-    .import-type-btn-active {
-      background: #4ade80;
-      color: #0a0a0a;
-      border-color: #4ade80;
-    }
-    .event-item {
-      background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 100%);
-      border: 1px solid #333;
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 12px;
-      cursor: pointer;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .event-item:hover {
-      border-color: #4ade80;
-      box-shadow: 0 0 12px rgba(74, 222, 128, 0.1);
-    }
-    .event-date {
-      font-size: 0.9rem;
-      color: #4ade80;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .event-name {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .event-type {
-      display: inline-block;
-      background: #333;
-      color: #aaa;
-      padding: 4px 12px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      margin-right: 8px;
-      margin-top: 8px;
-    }
-    .event-location {
-      font-size: 0.9rem;
-      color: #999;
-      margin-top: 8px;
-    }
-    .event-delete-btn {
-      background: #ef4444;
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 4px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      margin-top: 12px;
-    }
-    .event-delete-btn:hover {
-      background: #dc2626;
+    /* Shared look of the JC Projects apps: Overpass, one flat colour band per app, rows instead
+       of cards, light or dark with the phone. Gear Locker's band is olive. */
+    @font-face { font-family: Overpass; font-weight: 100 900; font-display: swap; src: url(lib/overpass-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+    @font-face { font-family: Overpass; font-weight: 100 900; font-display: swap; src: url(lib/overpass-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+
+    :root {
+      color-scheme: light dark;
+      --band: #4a5528; --on: #f4f1df; --paper: #fff; --ink: #1c1f10; --soft: #5a5e49; --line: #e0e2d3; --bad: #b3261e;
+      --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231c1f10' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --band: #1f2411; --on: #dfe6b8; --paper: #0f110a; --ink: #f0f1e4; --soft: #a9ad97; --line: #2f3321; --bad: #ff9d94;
+        --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23f0f1e4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
+      }
     }
 
-    /* --- Quantity + grouping --- */
-    .qty-stepper {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-    .qty-btn {
-      background: #2a2a2a;
-      border: 1px solid #3a3a3a;
-      color: #e0e0e0;
-      width: 30px;
-      height: 30px;
-      min-width: 30px;
-      padding: 0;
-      margin: 0;
-      border-radius: 6px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .qty-btn:hover:not(:disabled) {
-      border-color: #4ade80;
-      color: #4ade80;
-    }
-    .qty-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-    .qty-value {
-      min-width: 26px;
-      text-align: center;
-      font-weight: 700;
-      color: #e0e0e0;
-      font-size: 0.95rem;
-    }
-    .qty-unit {
-      color: #888;
-      font-size: 0.78rem;
-    }
-    .out-badge {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-      padding: 3px 8px;
-      border-radius: 4px;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      font-weight: 600;
-    }
-    .item-list li.out-of-stock {
-      opacity: 0.55;
-    }
-    .gear-child {
-      margin-left: 22px !important;
-      border-left: 3px solid #4ade80 !important;
-    }
-    .group-hint {
-      color: #4ade80;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-    .group-toggle {
-      background: rgba(74, 222, 128, 0.12);
-      border: 1px solid rgba(74, 222, 128, 0.35);
-      color: #4ade80;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 5px;
-      width: auto;
-      margin: 0;
-      height: auto;
-      line-height: 1.3;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-    .group-toggle:hover {
-      background: rgba(74, 222, 128, 0.22);
-    }
-    .group-chevron {
-      display: inline-block;
-      transition: transform 0.15s;
-      font-size: 0.7rem;
-    }
-    .group-toggle.open .group-chevron {
-      transform: rotate(90deg);
-    }
-    .group-total {
-      color: #888;
-      font-size: 0.78rem;
-    }
-    .group-total strong {
-      color: #4ade80;
-      font-weight: 600;
-    }
-    .item-list li.collapsed {
-      display: none !important;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+    .hidden, [hidden] { display: none !important; }
+    html:has(dialog[open]) { overflow: hidden; }
+    body { background: var(--paper); color: var(--ink); font: 16px/1.45 Overpass, -apple-system, "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; touch-action: manipulation; }
+    a { color: inherit; }
+    h1, h2, h3 { line-height: 1.2; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    .band :focus-visible { outline-color: var(--on); }
 
-    /* --- Collections (type sections) --- */
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin: 18px 0 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #2d2d2d;
-    }
-    .section-head:first-child { margin-top: 0; }
-    .section-title {
-      color: #4ade80;
-      font-size: 0.95rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-    .section-title.untyped { color: #777; }
-    .section-stats {
-      color: #888;
-      font-size: 0.8rem;
-      white-space: nowrap;
-    }
-    .section-stats strong { color: #4ade80; font-weight: 600; }
-    .collection-select {
-      margin-top: 8px;
-      margin-right: 6px;
-      padding: 5px 8px;
-      font-size: 0.78rem;
-      background: #222;
-      border: 1px solid #333;
-      border-radius: 5px;
-      color: #999;
-      width: auto;
-      max-width: 100%;
-    }
-    .collection-select:focus { border-color: #4ade80; color: #e0e0e0; }
+    /* ---- Band: title, what the open tab adds up to, tabs ---- */
+    .band { background: var(--band); color: var(--on); padding: calc(env(safe-area-inset-top) + 18px) 16px 0; }
+    .band > * { max-width: 1080px; margin-inline: auto; }
+    .top { display: flex; align-items: center; gap: 8px; }
+    h1 { font-size: 34px; font-weight: 900; line-height: 1; }
+    .top h1 { margin-right: auto; }
+    .add { min-height: 44px; padding: 3px 18px 0; border-radius: 22px; background: var(--on); color: var(--band); font-weight: 800; }
+    .menu { position: relative; }
+    .dots { width: 44px; height: 44px; font-size: 26px; line-height: 1; font-weight: 800; }
+    #menu { position: absolute; right: 0; top: 48px; z-index: 5; width: 230px; padding: 6px; border-radius: 14px; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 12px 32px #1c1f1040; }
+    #menu > * { display: block; width: 100%; padding: 12px 12px 9px; border-radius: 9px; text-align: left; text-decoration: none; font-weight: 700; }
+    #menu > *:hover { background: var(--line); }
+    .sum { padding: 14px 0 16px; min-height: 100px; }
+    .sum b { display: block; font-size: 46px; font-weight: 900; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .sum span { font-weight: 600; }
+    .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-inline: -16px; }
+    .tab { padding: 10px 2px 8px; border-radius: 12px 12px 0 0; font-size: 14px; font-weight: 600; line-height: 1.15; }
+    .tab b { display: block; font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .tab.active { background: var(--paper); color: var(--ink); }
 
-    /* --- Multi-select / bulk delete --- */
-    .list-toolbar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+    /* ---- Lists ---- */
+    .list { max-width: 1112px; margin-inline: auto; padding: 4px 16px calc(env(safe-area-inset-bottom) + 96px); }
+    .section-head { display: flex; align-items: baseline; gap: 8px; padding: 18px 0 6px; font-size: 19px; font-weight: 900; }
+    .section-head span { color: var(--soft); font-weight: 600; }
+    .section-head b { margin-left: auto; font-size: 17px; font-variant-numeric: tabular-nums; }
+    summary.section-head { padding-right: 26px; list-style: none; cursor: pointer; background: var(--arrow) right 2px bottom 14px / 14px no-repeat; }
+    summary.section-head::-webkit-details-marker { display: none; }
+    .rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); column-gap: 36px; align-items: start; }
+    .item { border-bottom: 1px solid var(--line); }
+    .row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 14px; align-items: start; padding: 12px 0 11px; }
+    #gearList .row { cursor: pointer; }
+    .pic { width: 56px; height: 56px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; background: var(--band); color: var(--on); font-size: 25px; font-weight: 900; line-height: 1; text-decoration: none; }
+    .pic img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+    .name { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-align: left; font-size: 17px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+    .about { padding-top: 2px; color: var(--soft); font-size: 15px; line-height: 1.4; }
+    .about > span { display: block; }
+    .about a { display: inline-block; padding: 8px 0; margin: -8px 0; text-underline-offset: 3px; }
+    .tag { display: inline-block; margin-right: 6px; padding: 1px 6px 0; border-radius: 5px; font-weight: 800; line-height: 1.35; background: var(--band); color: var(--on); }
+    .cost { text-align: right; font-size: 17px; font-weight: 900; line-height: 1.25; font-variant-numeric: tabular-nums; }
+    .cost span { display: block; padding-top: 2px; color: var(--soft); font-size: 15px; font-weight: 600; line-height: 1.4; }
+    .out .name, .out .cost, .bought .name, .bought .cost { color: var(--soft); }
+    .group-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: -8px 0 4px 70px; padding: 3px 0 0; font-weight: 700; text-align: left; }
+    .group-toggle::after { content: ""; flex: none; width: 13px; height: 13px; background: var(--arrow) center / 13px no-repeat; transition: transform .15s; }
+    .group-toggle[aria-expanded=true]::after { transform: rotate(180deg); }
+    .children { margin: 0 0 10px 27px; padding-left: 16px; border-left: 3px solid var(--band); }
+    .children .row { grid-template-columns: 40px minmax(0, 1fr) auto; column-gap: 12px; padding: 7px 0; }
+    .children .pic { width: 40px; height: 40px; border-radius: 9px; font-size: 18px; }
+    .children .name, .children .cost { font-size: 16px; }
+    .do { display: flex; gap: 20px; }
+    .do button, .text { min-height: 44px; padding-top: 3px; font-weight: 800; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+    .danger { color: var(--bad); }
+    .empty { padding: 28px 0; color: var(--soft); font-size: 17px; }
+
+    /* ---- Events ---- */
+    .day { width: 56px; text-align: center; font-weight: 700; font-size: 14px; line-height: 1.2; }
+    .day b { display: block; font-size: 30px; font-weight: 900; line-height: 1; }
+
+    /* ---- Selecting several ---- */
+    .select-box { display: none; width: 26px; height: 26px; min-height: 0; margin: 0; accent-color: var(--band); align-self: center; }
+    body.select-mode .select-box { display: block; }
+    body.select-mode .row { grid-template-columns: 26px 56px minmax(0, 1fr) auto; }
+    body.select-mode .group-toggle { margin-left: 110px; }
+    body.select-mode .children .row { grid-template-columns: 26px 40px minmax(0, 1fr) auto; }
+    #selectBar { position: fixed; inset: auto 0 0; z-index: 4; display: flex; align-items: center; gap: 18px; padding: 8px 16px calc(env(safe-area-inset-bottom) + 8px); background: var(--band); color: var(--on); }
+    #selectBar span { margin-right: auto; font-weight: 700; padding-top: 3px; }
+    #selectBar button { min-height: 44px; padding-top: 3px; font-weight: 800; }
+    #selectBar button:disabled { opacity: .5; }
+    #bulkDeleteBtn { padding: 3px 16px 0; border-radius: 22px; background: var(--on); color: var(--band); }
+
+    /* ---- Dialogs: the whole screen on a phone, a panel on anything wider ---- */
+    dialog { width: 100%; max-width: none; height: 100dvh; max-height: none; border: 0; background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
+    dialog::backdrop { background: #1c1f10a6; }
+    .bar { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top) + 8px) 16px 8px; background: var(--band); color: var(--on); }
+    .bar h2 { font-size: 18px; font-weight: 900; padding-top: 3px; }
+    .bar button { min-height: 44px; padding-top: 3px; font-weight: 700; justify-self: start; }
+    .bar .main { justify-self: end; padding: 3px 18px 0; border-radius: 22px; background: var(--on); color: var(--band); font-weight: 800; }
+    .sheet { padding: 18px 16px 48px; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+    .form-group { margin-bottom: 16px; }
+    label, .label { display: block; margin-bottom: 4px; font-weight: 700; font-size: 15px; }
+    input, textarea, select { width: 100%; min-height: 48px; padding: 4px 12px 0; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--paper) var(--arrow) right 12px center / 12px no-repeat; font-weight: 600; text-overflow: ellipsis; }
+    input[type=date], input[type=time] { appearance: none; -webkit-appearance: none; text-align: left; }
+    textarea { min-height: 96px; padding-top: 11px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { outline: 0; border-color: var(--ink); }
+    select.field-missing { border-color: var(--bad); }
+    .field-error { padding-top: 4px; color: var(--bad); font-weight: 600; font-size: 15px; }
+    .seg { display: flex; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .seg button { flex: 1; min-height: 46px; padding: 3px 4px 0; font-weight: 700; }
+    .seg button[aria-pressed=true] { background: var(--band); color: var(--on); }
+    .go { width: 100%; min-height: 50px; padding-top: 3px; border-radius: 25px; background: var(--ink); color: var(--paper); font-weight: 800; }
+    .go:disabled { opacity: .4; cursor: not-allowed; }
+    .plain { width: 100%; min-height: 50px; padding-top: 3px; border-radius: 25px; border: 2px solid var(--ink); font-weight: 800; }
+
+    /* ---- One item ---- */
+    .hero { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 18px; }
+    .hero .pic { width: 96px; height: 96px; border-radius: 16px; font-size: 42px; }
+    .hero h2 { font-size: 24px; font-weight: 900; line-height: 1.15; overflow-wrap: anywhere; }
+    .stepper { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .stepper button { width: 48px; height: 48px; padding-top: 4px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 24px; font-weight: 800; line-height: 1; }
+    .stepper button:disabled { opacity: .35; }
+    .stepper b { min-width: 40px; text-align: center; font-size: 34px; font-weight: 900; line-height: 1; padding-top: 6px; font-variant-numeric: tabular-nums; }
+    .stepper span { color: var(--soft); }
+    #itemDialog .text { display: block; }
+    #itemLink { padding-top: 12px; }
+    #buyDialog .go, #buyDialog .plain { margin-bottom: 12px; }
+
+    /* ---- Sign-in and Add from a link ---- */
+    .narrow .band > * { max-width: 480px; }
+    .narrow .band { padding-bottom: 20px; }
+    .narrow .band p { margin-top: 8px; font-weight: 600; }
+    .narrow main { max-width: 512px; margin-inline: auto; padding: 20px 16px calc(env(safe-area-inset-bottom) + 48px); }
+    .narrow .row { margin-bottom: 14px; }
+    .err { color: var(--bad); font-weight: 600; min-height: 24px; }
+    #saveImportBtn { margin: 4px 0 12px; }
+
+    /* ---- Short messages at the bottom ---- */
+    #toast { position: fixed; inset: auto 16px calc(env(safe-area-inset-bottom) + 16px); z-index: 10; width: fit-content; margin-inline: auto; padding: 13px 18px 10px; border-radius: 14px; background: var(--ink); color: var(--paper); font-weight: 600; pointer-events: none; }
+    #toast.bad { background: var(--bad); }
+    dialog #toast { inset: calc(env(safe-area-inset-top) + 6px) 16px auto; } /* the keyboard covers the bottom */
+
+    @media (min-width: 640px) {
+      dialog { width: 520px; height: fit-content; max-height: calc(100dvh - 48px); margin: auto; border-radius: 20px; }
+      .bar { padding-top: 8px; }
+      .sheet { padding: 20px 24px 28px; }
+      .tabs { grid-template-columns: repeat(3, 140px); margin-inline: auto; }
+      #selectBar { justify-content: center; }
+      #selectBar span { margin-right: 0; }
     }
-    .toolbar-btn {
-      background: #2a2a2a;
-      border: 1px solid #3a3a3a;
-      color: #ccc;
-      padding: 7px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      border-radius: 6px;
-      width: auto;
-      margin: 0;
-      cursor: pointer;
-    }
-    .toolbar-btn:hover { border-color: #4ade80; color: #4ade80; }
-    .toolbar-btn.active {
-      background: #4ade80;
-      color: #0a0a0a;
-      border-color: #4ade80;
-    }
-    .toolbar-btn.danger {
-      background: #ef4444;
-      border-color: #ef4444;
-      color: #fff;
-    }
-    .toolbar-btn.danger:hover { background: #dc2626; color: #fff; }
-    .toolbar-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .toolbar-count {
-      color: #aaa;
-      font-size: 0.82rem;
-      margin-left: auto;
-    }
-    .select-box {
-      width: 22px;
-      height: 22px;
-      min-width: 22px;
-      margin: 0 0 0 2px;
-      align-self: center;
-      accent-color: #4ade80;
-      cursor: pointer;
-    }
-    body:not(.select-mode) .select-box { display: none; }
-    body.select-mode .item-list li { cursor: default; }
-    .item-list li.selected {
-      border-color: #ef4444 !important;
-      box-shadow: 0 0 0 1px #ef4444 inset;
-    }
-    .parent-select {
-      margin-top: 8px;
-      padding: 5px 8px;
-      font-size: 0.78rem;
-      background: #222;
-      border: 1px solid #333;
-      border-radius: 5px;
-      color: #999;
-      width: auto;
-      max-width: 100%;
-    }
-    .parent-select:focus {
-      border-color: #4ade80;
-      color: #e0e0e0;
-    }
+    @media (min-width: 1112px) { .tabs { margin-left: calc((100% - 1080px) / 2); } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
-  <div class="container" style="position:relative;">
-    <h1>🔒 Gear Locker</h1>
-    <p style="color:#aaa;font-size:0.9rem;">Airsoft home storage and organization guide with a persistent checklist.</p>
-
-    <!-- Sign-in (shown until you're logged in; the database only answers to your account) -->
-    <div id="authScreen" class="card hidden" style="max-width:380px;margin:40px auto;">
-      <h2 style="margin-top:0;">Sign in</h2>
-      <p style="color:#aaa;font-size:0.9rem;margin-bottom:16px;">You stay signed in on this device.</p>
-      <div class="form-group"><input type="email" id="authEmail" placeholder="Email" autocomplete="username" /></div>
-      <div class="form-group"><input type="password" id="authPassword" placeholder="Password" autocomplete="current-password" /></div>
-      <button id="authSignIn">Sign in</button>
-      <button class="btn-secondary" id="authForgot">Forgot password?</button>
-      <p id="authErr" style="color:#f87171;font-size:0.85rem;min-height:1.2em;margin-top:10px;"></p>
-    </div>
-    <button class="btn-secondary hidden" id="signOutBtn" style="width:auto;padding:6px 12px;font-size:0.8rem;position:absolute;top:16px;right:16px;">Sign out</button>
-
-    <div id="errorBox" class="error hidden"></div>
-    <div id="successBox" class="success hidden"></div>
-
-    <!-- Import Flow (shown when ?url= is present) -->
-    <div id="importFlow" class="hidden">
-      <div class="card">
-        <h2>📥 Add from Link</h2>
-        <p style="color:#aaa;font-size:0.9rem;margin-bottom:16px;">Classify this product before saving to your private database.</p>
-
-        <div id="loadingPreview" class="loading">Loading product preview...</div>
-
-        <div id="previewBox" class="preview-box hidden">
-          <div id="previewImage" class="hidden" style="text-align:center;"></div>
-          <p><strong>Title:</strong> <span id="previewTitle"></span></p>
-          <p><strong>URL:</strong> <a id="previewUrl" href="#" target="_blank" rel="noopener" style="color:#4ade80;"></a></p>
-          <p><strong>Price:</strong> <span id="previewPrice">Not found</span></p>
-        </div>
-
-        <div id="manualEntry" class="hidden">
-          <p style="color:#ef4444;">Could not load product preview. Please enter details manually:</p>
-          <div class="form-group">
-            <label for="manualTitle">Title *</label>
-            <input type="text" id="manualTitle" placeholder="Product name" />
-          </div>
-          <div class="form-group">
-            <label for="manualPrice">Price (optional)</label>
-            <input type="number" id="manualPrice" step="0.01" placeholder="0.00" />
-          </div>
-        </div>
-
-        <p style="margin:16px 0 8px;"><strong>Classification *</strong></p>
-        <div class="classification-group">
-          <div class="classification-btn" data-class="owned">Owned</div>
-          <div class="classification-btn" data-class="shopping">Shopping</div>
-          <div class="classification-btn" data-class="researching">Researching</div>
-        </div>
-
-        <div id="importShoppingTypeGroup" class="hidden" style="margin-bottom:16px;">
-          <p style="margin:0 0 8px;font-size:0.9rem;color:#aaa;"><strong>Add to:</strong></p>
-          <div style="display:flex;gap:8px;">
-            <button class="import-type-btn import-type-btn-active" data-type="researching" style="flex:1;padding:8px;">📋 Need to Buy</button>
-            <button class="import-type-btn" data-type="wishlist" style="flex:1;padding:8px;">⭐ Wishlist</button>
-          </div>
-        </div>
-
+  <!-- Sign-in (shown until you're logged in; the database only answers to your account) -->
+  <div id="authScreen" class="narrow hidden">
+    <header class="band">
+      <h1>Gear Locker</h1>
+      <p>Sign in. You stay signed in on this device.</p>
+    </header>
+    <main>
+      <form onsubmit="return false">
         <div class="form-group">
-          <label for="importCategory">Category *</label>
-          <select id="importCategory">
-            <option value="" disabled selected>— Choose a category —</option>
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" autocomplete="current-password" />
+        </div>
+        <button type="button" id="authSignIn" class="go">Sign in</button>
+        <button type="button" id="authForgot" class="text">Forgot password?</button>
+        <p id="authErr" class="err" role="alert"></p>
+      </form>
+    </main>
+  </div>
+
+  <!-- Import flow (shown when ?url= is present) -->
+  <div id="importFlow" class="narrow hidden">
+    <header class="band">
+      <h1>Add from a link</h1>
+      <p>Check the details, then save it to the locker.</p>
+    </header>
+    <main>
+      <p id="loadingPreview" class="empty">Reading the shop’s page…</p>
+
+      <div id="previewBox" class="row hidden">
+        <span id="previewImage" class="pic"></span>
+        <div>
+          <h2 id="previewTitle" class="name"></h2>
+          <p class="about"><a id="previewUrl" target="_blank" rel="noopener noreferrer"></a></p>
+        </div>
+        <p id="previewPrice" class="cost"></p>
+      </div>
+
+      <!-- Shown only for what the shop's page didn't give -->
+      <p id="manualNote" class="form-group hidden">The shop’s page couldn’t be read. Type the details in.</p>
+      <div id="manualTitleGroup" class="form-group hidden">
+        <label for="manualTitle">Name</label>
+        <input type="text" id="manualTitle" />
+      </div>
+      <div id="manualPriceGroup" class="form-group hidden">
+        <label for="manualPrice">Price (€)</label>
+        <input type="number" id="manualPrice" step="0.01" inputmode="decimal" />
+      </div>
+
+      <div class="form-group">
+        <span class="label" id="classLabel">Where does it go?</span>
+        <div class="seg" role="group" aria-labelledby="classLabel">
+          <button type="button" class="classification-btn" data-class="owned" aria-pressed="false">My gear</button>
+          <button type="button" class="classification-btn" data-class="researching" aria-pressed="false">To buy</button>
+          <button type="button" class="classification-btn" data-class="wishlist" aria-pressed="false">Wishlist</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="importCategory">Category</label>
+        <select id="importCategory">
+          <option value="" disabled selected>Choose one</option>
+          <option value="replica">Replica</option>
+          <option value="magazine">Magazine</option>
+          <option value="holster">Holster</option>
+          <option value="eye_protection">Eye protection</option>
+          <option value="face_protection">Face protection</option>
+          <option value="gas">Gas</option>
+          <option value="bbs">BBs</option>
+          <option value="accessory">Accessory</option>
+          <option value="other">Other</option>
+        </select>
+        <p id="importCategoryError" class="field-error hidden" role="alert">Pick a category before saving.</p>
+      </div>
+
+      <div id="importOwnedExtras" class="hidden">
+        <div class="pair">
+          <div class="form-group">
+            <label for="importCollection">Type</label>
+            <input type="text" id="importCollection" list="collectionOptions" placeholder="Safety, Pistols" />
+          </div>
+          <div class="form-group">
+            <label for="importQuantity">Quantity</label>
+            <input type="number" id="importQuantity" min="0" step="1" value="1" inputmode="numeric" />
+          </div>
+          <div class="form-group">
+            <label for="importBrand">Brand</label>
+            <input type="text" id="importBrand" />
+          </div>
+          <div class="form-group">
+            <label for="importParent">Part of</label>
+            <select id="importParent"><option value="">On its own</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="importNotes">Notes</label>
+        <textarea id="importNotes" rows="3"></textarea>
+      </div>
+
+      <button type="button" id="saveImportBtn" class="go" disabled>Save</button>
+      <button type="button" id="cancelImportBtn" class="plain">Cancel</button>
+    </main>
+  </div>
+
+  <!-- Main app (shown when there is no ?url=) -->
+  <div id="mainApp" class="hidden">
+    <header class="band">
+      <div class="top">
+        <h1>Gear Locker</h1>
+        <div class="menu">
+          <button type="button" class="dots" id="menuBtn" aria-label="More" aria-haspopup="true" aria-expanded="false">⋯</button>
+          <div id="menu" class="hidden">
+            <button type="button" id="selectModeBtn">Select several</button>
+            <a href="https://chetcutijc.github.io/chetcutijean.github.io/">All projects</a>
+            <button type="button" id="signOutBtn">Sign out</button>
+          </div>
+        </div>
+        <button type="button" class="add" id="addBtn">Add</button>
+      </div>
+      <p class="sum"><b id="sumValue"></b><span id="sumNote"></span></p>
+      <div class="tabs" role="group" aria-label="What to show">
+        <button type="button" class="tab active" data-tab="gear" aria-pressed="true"><b id="gearCount">–</b>Gear</button>
+        <button type="button" class="tab" data-tab="shopping" aria-pressed="false"><b id="shoppingCount">–</b>Shopping</button>
+        <button type="button" class="tab" data-tab="events" aria-pressed="false"><b id="eventsCount">–</b>Events</button>
+      </div>
+    </header>
+    <main class="list">
+      <div id="gearTab"><div id="gearList"><p class="empty">Loading…</p></div></div>
+      <div id="shoppingTab" class="hidden"><p class="empty">Loading…</p></div>
+      <div id="eventsTab" class="hidden"><p class="empty">Loading…</p></div>
+    </main>
+    <div id="selectBar" class="hidden">
+      <span id="selectCount">0 selected</span>
+      <button type="button" id="selectAllBtn">Select all</button>
+      <button type="button" id="bulkDeleteBtn" disabled>Delete</button>
+      <button type="button" id="selectDoneBtn">Done</button>
+    </div>
+  </div>
+
+  <!-- One gear item: quantity, type, what it's part of, its link, delete -->
+  <dialog id="itemDialog" aria-labelledby="itemName">
+    <div class="bar"><button type="button" data-close>Done</button></div>
+    <div class="sheet">
+      <div class="hero">
+        <span id="itemPic" class="pic" aria-hidden="true"></span>
+        <div>
+          <h2 id="itemName"></h2>
+          <p id="itemAbout" class="about"></p>
+        </div>
+      </div>
+      <span class="label" id="qtyLabel">Quantity</span>
+      <div class="stepper" role="group" aria-labelledby="qtyLabel">
+        <button type="button" id="qtyLess" aria-label="One less">−</button>
+        <b id="qtyValue" role="status"></b>
+        <button type="button" id="qtyMore" aria-label="One more">+</button>
+        <span id="qtyNote"></span>
+      </div>
+      <div class="form-group" id="itemTypeGroup">
+        <label for="itemType">Type</label>
+        <select id="itemType"></select>
+      </div>
+      <div class="form-group" id="itemParentGroup">
+        <label for="itemParent">Part of</label>
+        <select id="itemParent"></select>
+      </div>
+      <p id="itemNotes"></p>
+      <a id="itemLink" class="text" target="_blank" rel="noopener noreferrer">Open the product page</a>
+      <button type="button" id="itemDelete" class="text danger">Delete this item</button>
+    </div>
+  </dialog>
+
+  <!-- Add gear -->
+  <dialog id="gearDialog" aria-labelledby="gearTitle">
+    <div class="bar">
+      <button type="button" data-close>Cancel</button>
+      <h2 id="gearTitle">Add gear</h2>
+      <button type="submit" form="gearForm" class="main">Save</button>
+    </div>
+    <form class="sheet" id="gearForm" novalidate>
+      <div class="form-group">
+        <label for="gearName">Name</label>
+        <input type="text" id="gearName" />
+      </div>
+      <div class="pair">
+        <div class="form-group">
+          <label for="gearCategory">Category</label>
+          <select id="gearCategory">
+            <option value="" disabled selected>Choose one</option>
             <option value="replica">Replica</option>
             <option value="magazine">Magazine</option>
             <option value="holster">Holster</option>
-            <option value="eye_protection">Eye Protection</option>
-            <option value="face_protection">Face Protection</option>
+            <option value="eye_protection">Eye protection</option>
+            <option value="face_protection">Face protection</option>
             <option value="gas">Gas</option>
             <option value="bbs">BBs</option>
             <option value="accessory">Accessory</option>
             <option value="other">Other</option>
           </select>
-          <p id="importCategoryError" class="field-error hidden" role="alert">Pick a category before saving.</p>
+          <p id="gearCategoryError" class="field-error hidden" role="alert">Pick a category before saving.</p>
         </div>
-
-        <div id="importOwnedExtras" class="hidden">
-          <div class="form-group">
-            <label for="importCollection">Type / Collection (optional)</label>
-            <input type="text" id="importCollection" list="collectionOptionsImport" placeholder="e.g. Consumables, Safety, Pistols" />
-            <datalist id="collectionOptionsImport"></datalist>
-          </div>
-          <div class="form-group">
-            <label for="importQuantity">Quantity</label>
-            <input type="number" id="importQuantity" min="0" step="1" value="1" />
-          </div>
-          <div class="form-group">
-            <label for="importParent">Part of (optional)</label>
-            <select id="importParent">
-              <option value="">— Standalone item —</option>
-            </select>
-          </div>
-        </div>
-
         <div class="form-group">
-          <label for="importBrand">Brand (optional)</label>
-          <input type="text" id="importBrand" placeholder="Brand name" />
+          <label for="gearCollection">Type</label>
+          <input type="text" id="gearCollection" list="collectionOptions" placeholder="Safety, Pistols" />
+          <datalist id="collectionOptions"></datalist>
         </div>
-
         <div class="form-group">
-          <label for="importNotes">Notes (optional)</label>
-          <textarea id="importNotes" rows="3" placeholder="Additional details..."></textarea>
+          <label for="gearPrice">Price each (€)</label>
+          <input type="number" id="gearPrice" step="0.01" inputmode="decimal" />
         </div>
-
-        <button id="saveImportBtn" disabled>Save to Gear Locker</button>
-        <button class="btn-secondary" id="cancelImportBtn">Cancel</button>
-        <button class="btn-secondary" id="homeImportBtn">🏠 Home</button>
+        <div class="form-group">
+          <label for="gearQuantity">Quantity</label>
+          <input type="number" id="gearQuantity" min="0" step="1" value="1" inputmode="numeric" />
+        </div>
+        <div class="form-group">
+          <label for="gearBrand">Brand</label>
+          <input type="text" id="gearBrand" />
+        </div>
+        <div class="form-group">
+          <label for="gearParent">Part of</label>
+          <select id="gearParent"><option value="">On its own</option></select>
+        </div>
       </div>
+      <div class="form-group">
+        <label for="gearNotes">Notes</label>
+        <textarea id="gearNotes" rows="3"></textarea>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Add to shopping -->
+  <dialog id="shopDialog" aria-labelledby="shopTitle">
+    <div class="bar">
+      <button type="button" data-close>Cancel</button>
+      <h2 id="shopTitle">Add to shopping</h2>
+      <button type="submit" form="shopForm" class="main">Save</button>
     </div>
-
-    <!-- Main App (shown when no ?url=) -->
-    <div id="mainApp" class="hidden">
-      <div class="nav-tabs">
-        <div class="nav-tab active" data-tab="gear">Gear</div>
-        <div class="nav-tab" data-tab="shopping">Shopping</div>
-        <div class="nav-tab" data-tab="sessions">Sessions</div>
-        <div class="nav-tab" data-tab="events">Events</div>
-      </div>
-
-      <!-- Gear Tab -->
-      <div id="gearTab">
-        <h2>➕ Add Gear Item</h2>
-        <div class="card">
-          <div class="form-group">
-            <label for="gearName">Name *</label>
-            <input type="text" id="gearName" placeholder="Item name" />
-          </div>
-          <div class="form-group">
-            <label for="gearCategory">Category *</label>
-            <select id="gearCategory">
-              <option value="" disabled selected>— Choose a category —</option>
-              <option value="replica">Replica</option>
-              <option value="magazine">Magazine</option>
-              <option value="holster">Holster</option>
-              <option value="eye_protection">Eye Protection</option>
-              <option value="face_protection">Face Protection</option>
-              <option value="gas">Gas</option>
-              <option value="bbs">BBs</option>
-              <option value="accessory">Accessory</option>
-              <option value="other">Other</option>
-            </select>
-            <p id="gearCategoryError" class="field-error hidden" role="alert">Pick a category before saving.</p>
-          </div>
-          <div class="form-group">
-            <label for="gearCollection">Type / Collection (optional)</label>
-            <input type="text" id="gearCollection" list="collectionOptions" placeholder="e.g. Consumables, Safety, Pistols" />
-            <datalist id="collectionOptions"></datalist>
-          </div>
-          <div class="form-group">
-            <label for="gearQuantity">Quantity</label>
-            <input type="number" id="gearQuantity" min="0" step="1" value="1" />
-          </div>
-          <div class="form-group">
-            <label for="gearParent">Part of (optional)</label>
-            <select id="gearParent">
-              <option value="">— Standalone item —</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="gearPrice">Price each (optional)</label>
-            <input type="number" id="gearPrice" step="0.01" placeholder="0.00" />
-          </div>
-          <div class="form-group">
-            <label for="gearBrand">Brand (optional)</label>
-            <input type="text" id="gearBrand" placeholder="Brand name" />
-          </div>
-          <div class="form-group">
-            <label for="gearNotes">Notes (optional)</label>
-            <textarea id="gearNotes" rows="3" placeholder="Additional details..."></textarea>
-          </div>
-          <button id="saveGearBtn">Save Gear Item</button>
-        </div>
-
-        <h2>📦 Your Gear <span id="gearSummary"></span></h2>
-        <div class="list-toolbar">
-          <button class="toolbar-btn" id="selectModeBtn">☑︎ Select</button>
-          <button class="toolbar-btn hidden" id="selectAllBtn">Select all</button>
-          <button class="toolbar-btn danger hidden" id="bulkDeleteBtn" disabled>Delete</button>
-          <span class="toolbar-count hidden" id="selectCount">0 selected</span>
-        </div>
-        <div id="gearListContainer" class="card">
-          <ul id="gearList" class="item-list">
-            <li style="color:#aaa;">Loading...</li>
-          </ul>
+    <form class="sheet" id="shopForm" novalidate>
+      <div class="form-group">
+        <span class="label" id="shopTypeLabel">List</span>
+        <div class="seg" role="group" aria-labelledby="shopTypeLabel">
+          <button type="button" class="type-btn" data-type="researching" aria-pressed="true">To buy</button>
+          <button type="button" class="type-btn" data-type="wishlist" aria-pressed="false">Wishlist</button>
         </div>
       </div>
-
-      <!-- Shopping Tab -->
-      <div id="shoppingTab" class="hidden">
-        <h2>➕ Add to Shopping List</h2>
-        <div class="card">
-          <div class="form-group">
-            <label>Item Type</label>
-            <div style="display:flex;gap:8px;margin-bottom:12px;">
-              <button id="typeShoppingBtn" class="type-btn type-btn-active" style="flex:1;padding:8px;">📋 Need to Buy</button>
-              <button id="typeWishlistBtn" class="type-btn" style="flex:1;padding:8px;">⭐ Wishlist</button>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="shopName">Name *</label>
-            <input type="text" id="shopName" placeholder="Item name" />
-          </div>
-          <div class="form-group">
-            <label for="shopCategory">Category *</label>
-            <select id="shopCategory">
-              <option value="" disabled selected>— Choose a category —</option>
-              <option value="replica">Replica</option>
-              <option value="magazine">Magazine</option>
-              <option value="holster">Holster</option>
-              <option value="eye_protection">Eye Protection</option>
-              <option value="face_protection">Face Protection</option>
-              <option value="gas">Gas</option>
-              <option value="bbs">BBs</option>
-              <option value="battery">Battery</option>
-              <option value="optic">Optic</option>
-              <option value="accessory">Accessory</option>
-              <option value="other">Other</option>
-            </select>
-            <p id="shopCategoryError" class="field-error hidden" role="alert">Pick a category before saving.</p>
-          </div>
-          <div class="form-group">
-            <label for="shopPriority">Priority</label>
-            <select id="shopPriority">
-              <option value="low">Low</option>
-              <option value="medium" selected>Medium</option>
-              <option value="high">High</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="shopEstCost">Estimated Cost (optional)</label>
-            <input type="number" id="shopEstCost" step="0.01" placeholder="0.00" />
-          </div>
-          <div class="form-group">
-            <label for="shopReason">Notes (optional)</label>
-            <textarea id="shopReason" rows="2" placeholder="Details about this item..."></textarea>
-          </div>
-          <div class="form-group">
-            <label for="shopUrl">URL (optional)</label>
-            <input type="url" id="shopUrl" placeholder="https://..." />
-          </div>
-          <button id="saveShopBtn">Save Item</button>
+      <div class="form-group">
+        <label for="shopName">Name</label>
+        <input type="text" id="shopName" />
+      </div>
+      <div class="pair">
+        <div class="form-group">
+          <label for="shopCategory">Category</label>
+          <select id="shopCategory">
+            <option value="" disabled selected>Choose one</option>
+            <option value="replica">Replica</option>
+            <option value="magazine">Magazine</option>
+            <option value="holster">Holster</option>
+            <option value="eye_protection">Eye protection</option>
+            <option value="face_protection">Face protection</option>
+            <option value="gas">Gas</option>
+            <option value="bbs">BBs</option>
+            <option value="battery">Battery</option>
+            <option value="optic">Optic</option>
+            <option value="accessory">Accessory</option>
+            <option value="other">Other</option>
+          </select>
+          <p id="shopCategoryError" class="field-error hidden" role="alert">Pick a category before saving.</p>
         </div>
-
-        <h2>📋 Items to Buy <span id="shoppingListSummary"></span></h2>
-        <div id="shoppingListContainer" class="card">
-          <ul id="shoppingList" class="item-list">
-            <li style="color:#aaa;">Loading...</li>
-          </ul>
-        </div>
-
-        <h2>⭐ Wishlist <span id="wishlistSummary"></span></h2>
-        <div id="wishlistContainer" class="card">
-          <ul id="wishlist" class="item-list">
-            <li style="color:#aaa;">Loading...</li>
-          </ul>
-        </div>
-
-        <h2>✅ Purchased <span id="purchasedSummary"></span></h2>
-        <div id="purchasedContainer" class="card">
-          <ul id="purchasedList" class="item-list">
-            <li style="color:#aaa;">Loading...</li>
-          </ul>
+        <div class="form-group">
+          <label for="shopPriority">Priority</label>
+          <select id="shopPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
         </div>
       </div>
-
-      <!-- Sessions Tab -->
-      <div id="sessionsTab" class="hidden">
-        <h2>📅 Practice Sessions</h2>
-        <div class="card">
-          <p style="color:#aaa;">Session tracking coming soon.</p>
-        </div>
+      <div class="form-group">
+        <label for="shopEstCost">Estimated cost (€)</label>
+        <input type="number" id="shopEstCost" step="0.01" inputmode="decimal" />
       </div>
-
-      <!-- Events Tab -->
-      <div id="eventsTab" class="hidden">
-        <h2>➕ Add Event</h2>
-        <div class="card">
-          <div class="form-group">
-            <label for="eventName">Event Name *</label>
-            <input type="text" id="eventName" placeholder="e.g., CQB Game at Field X" />
-          </div>
-          <div class="form-group">
-            <label for="eventDate">Date *</label>
-            <input type="date" id="eventDate" />
-          </div>
-          <div class="form-group">
-            <label for="eventTime">Time (optional)</label>
-            <input type="time" id="eventTime" />
-          </div>
-          <div class="form-group">
-            <label for="eventType">Type</label>
-            <select id="eventType">
-              <option value="game">🎯 Airsoft Game</option>
-              <option value="maintenance">🔧 Maintenance</option>
-              <option value="practice">🏃 Practice Session</option>
-              <option value="cleaning">🧹 Cleaning</option>
-              <option value="other">📝 Other</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="eventLocation">Location (optional)</label>
-            <input type="text" id="eventLocation" placeholder="Venue name or address" />
-          </div>
-          <div class="form-group">
-            <label for="eventDescription">Description (optional)</label>
-            <textarea id="eventDescription" rows="3" placeholder="Details about the event..."></textarea>
-          </div>
-          <button id="saveEventBtn">Save Event</button>
-        </div>
-
-        <h2>🎯 Upcoming Events</h2>
-        <div id="eventsListContainer" class="card">
-          <ul id="eventsList" class="item-list">
-            <li style="color:#aaa;">Loading...</li>
-          </ul>
-        </div>
+      <div class="form-group">
+        <label for="shopUrl">Link</label>
+        <input type="url" id="shopUrl" placeholder="https://" />
       </div>
+      <div class="form-group">
+        <label for="shopReason">Notes</label>
+        <textarea id="shopReason" rows="2"></textarea>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Bought something -->
+  <dialog id="buyDialog" aria-labelledby="buyTitle">
+    <div class="bar">
+      <button type="button" data-close>Cancel</button>
+      <h2 id="buyTitle">Bought it?</h2>
     </div>
-  </div>
+    <div class="sheet">
+      <p id="buyName" class="name form-group"></p>
+      <button type="button" id="buyAndAdd" class="go">Yes, add it to my gear</button>
+      <button type="button" id="buyOnly" class="plain">Yes, just mark it purchased</button>
+    </div>
+  </dialog>
+
+  <!-- Add an event -->
+  <dialog id="eventDialog" aria-labelledby="eventTitle">
+    <div class="bar">
+      <button type="button" data-close>Cancel</button>
+      <h2 id="eventTitle">Add an event</h2>
+      <button type="submit" form="eventForm" class="main">Save</button>
+    </div>
+    <form class="sheet" id="eventForm" novalidate>
+      <div class="form-group">
+        <label for="eventName">Name</label>
+        <input type="text" id="eventName" />
+      </div>
+      <div class="pair">
+        <div class="form-group">
+          <label for="eventDate">Date</label>
+          <input type="date" id="eventDate" />
+        </div>
+        <div class="form-group">
+          <label for="eventTime">Time</label>
+          <input type="time" id="eventTime" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="eventType">Kind</label>
+        <select id="eventType">
+          <option value="game">Airsoft game</option>
+          <option value="maintenance">Maintenance</option>
+          <option value="practice">Practice session</option>
+          <option value="cleaning">Cleaning</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="eventLocation">Place</label>
+        <input type="text" id="eventLocation" />
+      </div>
+      <div class="form-group">
+        <label for="eventDescription">Notes</label>
+        <textarea id="eventDescription" rows="3"></textarea>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="hidden" role="status"></div>
 
   <script>
     // Supabase configuration
@@ -980,14 +532,24 @@
     // Shopping-only categories (battery, optic) are mapped to "accessory" when moved to Gear.
     const GEAR_CATEGORIES = ["replica", "magazine", "holster", "eye_protection", "face_protection", "gas", "bbs", "accessory", "other"];
 
+    const CATEGORY_NAMES = {
+      replica: "Replica", magazine: "Magazine", holster: "Holster", eye_protection: "Eye protection", face_protection: "Face protection",
+      gas: "Gas", bbs: "BBs", battery: "Battery", optic: "Optic", accessory: "Accessory", other: "Other",
+    };
+    const EVENT_NAMES = { game: "Airsoft game", maintenance: "Maintenance", practice: "Practice session", cleaning: "Cleaning", other: "Other" };
+
     // State
-    let selectedClassification = null;
+    let currentTab = "gear";
+    const band = { gear: ["", ""], shopping: ["", ""], events: ["", ""] }; // big number and note, per tab
+    let selectedClassification = null; // import: "owned", "researching" (To buy) or "wishlist"
     let importedUrl = "";
     let importedMeta = null;
-    let selectedShoppingType = "researching"; // "researching" = Need to Buy, "wishlist" = Wishlist
-    let selectedImportShoppingType = "researching"; // For URL import flow
-    let shoppingCache = {}; // id -> shopping item, used by the purchase button
-    let gearCache = [];     // last loaded gear_items, used by stepper + parent pickers
+    let selectedShoppingType = "researching"; // "researching" = To buy, "wishlist" = Wishlist
+    let shoppingCache = {}; // id -> shopping item, used by the purchase dialog
+    let gearCache = [];     // last loaded gear_items, used by the item dialog + parent pickers
+    let openItemId = null;  // the gear item shown in its dialog
+    let buyingId = null;    // the shopping item being marked as purchased
+    let purchasedOpen = false;
 
     // Which groups are expanded. Persisted because every quantity change
     // re-renders the list, which would otherwise snap open groups shut.
@@ -1003,6 +565,11 @@
     let selectedIds = new Set();
 
     const UNTYPED = "__untyped__";
+    const LOAD_FAILED = '<p class="empty">Couldn’t load this list. The database may be asleep: reload in a minute.</p>';
+
+    const $ = id => document.getElementById(id);
+    const euro = n => "€" + Number(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
     function persistExpandedGroups() {
       try {
@@ -1015,56 +582,89 @@
       const expanded = !expandedGroups.has(parentId);
       if (expanded) expandedGroups.add(parentId); else expandedGroups.delete(parentId);
       persistExpandedGroups();
+      document.querySelector(`.children[data-parent="${parentId}"]`).classList.toggle("hidden", !expanded);
+      document.querySelector(`.group-toggle[data-group="${parentId}"]`).setAttribute("aria-expanded", expanded);
+    }
 
-      document.querySelectorAll(`#gearList li[data-parent="${parentId}"]`).forEach(li => {
-        li.classList.toggle("collapsed", !expanded);
+    // --- Messages, dialogs, menu, tabs ------------------------------------
+
+    // A message at the bottom. It moves into the open dialog, if there is one,
+    // because dialogs sit above everything else on the page.
+    let toastTimer = 0;
+    function toast(msg, bad) {
+      const box = $("toast");
+      (document.querySelector("dialog[open]") || document.body).append(box);
+      box.textContent = msg;
+      box.classList.toggle("bad", bad);
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 5000);
+    }
+    const showError = msg => toast(msg, true);
+    const showSuccess = msg => toast(msg, false);
+
+    function openDialog(id) {
+      const dialog = $(id);
+      if (!dialog.open) { dialog.showModal(); dialog.scrollTop = 0; }
+    }
+    function closeDialog(id) {
+      if ($(id).open) $(id).close();
+    }
+
+    // On a phone the dialog fills the screen, so an empty part of it isn't "outside".
+    function isOutside(e, dialog) {
+      const box = dialog.getBoundingClientRect();
+      return e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom;
+    }
+
+    function toggleMenu(show) {
+      const menu = $("menu");
+      menu.classList.toggle("hidden", show === undefined ? !menu.classList.contains("hidden") : !show);
+      $("menuBtn").setAttribute("aria-expanded", !menu.classList.contains("hidden"));
+    }
+
+    function switchTab(name) {
+      currentTab = name;
+      setSelectMode(false);
+      document.querySelectorAll(".tab").forEach(tab => {
+        const on = tab.dataset.tab === name;
+        tab.classList.toggle("active", on);
+        tab.setAttribute("aria-pressed", on);
+        $(tab.dataset.tab + "Tab").classList.toggle("hidden", !on);
       });
-      const btn = document.querySelector(`#gearList .group-toggle[data-group="${parentId}"]`);
-      if (btn) btn.classList.toggle("open", expanded);
+      $("selectModeBtn").classList.toggle("hidden", name !== "gear");
+      updateBand();
     }
 
-    // Utility functions
-    function showError(msg) {
-      const box = document.getElementById("errorBox");
-      box.textContent = msg;
-      box.classList.remove("hidden");
-      setTimeout(() => box.classList.add("hidden"), 5000);
+    // The big number follows the open tab: what the gear is worth, what
+    // shopping would cost, or the date of the next event.
+    function updateBand() {
+      [$("sumValue").textContent, $("sumNote").textContent] = band[currentTab];
     }
-
-    function showSuccess(msg) {
-      const box = document.getElementById("successBox");
-      box.textContent = msg;
-      box.classList.remove("hidden");
-      setTimeout(() => box.classList.add("hidden"), 5000);
+    function setTab(name, count, value, note) {
+      $(name + "Count").textContent = count;
+      band[name] = [value, note];
+      updateBand();
     }
 
     // Category has no default: an untouched dropdown used to save as "replica".
-    // The message sits under the dropdown because the error box is at the top of
-    // the page, out of sight when you tap Save.
+    // The message sits under the dropdown, where you are looking.
     function requireCategory(selectId) {
-      const select = document.getElementById(selectId);
+      const select = $(selectId);
       if (select.value) return select.value;
       select.classList.add("field-missing");
-      document.getElementById(selectId + "Error").classList.remove("hidden");
+      $(selectId + "Error").classList.remove("hidden");
       select.focus({ preventScroll: true });
       select.scrollIntoView({ block: "center" });
       return null;
     }
-
-    ["importCategory", "gearCategory", "shopCategory"].forEach(id => {
-      document.getElementById(id).addEventListener("change", e => {
-        e.target.classList.remove("field-missing");
-        document.getElementById(id + "Error").classList.add("hidden");
-      });
-    });
-
-    function hideAllTabs() {
-      document.getElementById("gearTab").classList.add("hidden");
-      document.getElementById("shoppingTab").classList.add("hidden");
-      document.getElementById("sessionsTab").classList.add("hidden");
-      document.getElementById("eventsTab").classList.add("hidden");
-      document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+    function clearCategoryError(selectId) {
+      $(selectId).classList.remove("field-missing");
+      $(selectId + "Error").classList.add("hidden");
     }
+    ["importCategory", "gearCategory", "shopCategory"].forEach(id => $(id).addEventListener("change", () => clearCategoryError(id)));
+
+    // --- Data -------------------------------------------------------------
 
     // v5 compatibility: Edge Function v5 returns prices as strings.
     // Normalize to a finite number, or null when there is no usable price.
@@ -1227,27 +827,70 @@
       }
     }
 
-    // Initialize import flow
+    // --- Text and pictures ------------------------------------------------
+
+    // Safe both as text and inside a quoted attribute.
+    function escapeHtml(text) {
+      return String(text ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    }
+
+    // Links and pictures come from shop pages: only absolute http(s) addresses get
+    // into the page, and always escaped, so a crafted link can't run as code.
+    function safeHttp(u) {
+      try {
+        const url = new URL(String(u || ""));
+        return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+      } catch { return ""; }
+    }
+
+    const shopName = url => new URL(url).hostname.replace(/^www\./, "");
+
+    // No picture, or a shop that won't serve it: the first letter stays.
+    function pictureInside(item) {
+      const url = safeHttp(item.source_image_url);
+      const letter = escapeHtml(([...String(item.name || "").trim()][0] || "?").toUpperCase());
+      return url
+        ? `<img src="${escapeHtml(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-letter="${letter}" onerror="this.replaceWith(this.dataset.letter)" />`
+        : letter;
+    }
+
+    // --- Import flow ------------------------------------------------------
+
     async function initImportFlow() {
-      const params = new URLSearchParams(window.location.search);
-      const url = params.get("url");
+      const url = new URLSearchParams(window.location.search).get("url");
 
       if (!url) {
-        document.getElementById("mainApp").classList.remove("hidden");
+        $("mainApp").classList.remove("hidden");
         loadGearItems();
         loadShoppingItems();
+        loadEvents();
         return;
       }
 
       importedUrl = url;
-      document.getElementById("importFlow").classList.remove("hidden");
+      $("importFlow").classList.remove("hidden");
 
-      // Parent options for the "Owned" path are needed before the user picks it
+      // Parent and type options for "My gear" are needed before the user picks it
       loadGearItems({ renderList: false });
+
+      // Where it goes. Quantity, type, brand and parent only apply to owned gear.
+      document.querySelectorAll(".classification-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedClassification = btn.dataset.class;
+          document.querySelectorAll(".classification-btn").forEach(b => b.setAttribute("aria-pressed", b === btn));
+          $("importOwnedExtras").classList.toggle("hidden", selectedClassification !== "owned");
+          $("saveImportBtn").disabled = false;
+        });
+      });
+      $("saveImportBtn").addEventListener("click", saveImport);
+      $("cancelImportBtn").addEventListener("click", () => {
+        window.history.pushState({}, "", window.location.pathname);
+        location.reload();
+      });
 
       // Fetch metadata
       const meta = await fetchProductMeta(url);
-      document.getElementById("loadingPreview").classList.add("hidden");
+      $("loadingPreview").classList.add("hidden");
 
       // v5 compatibility: v5 answers HTTP 200 with metadata_found:false when a
       // retailer blocks the fetch or exposes nothing usable, so a truthy meta is
@@ -1255,95 +898,38 @@
       // the save path has no other source for one once the preview is showing.
       if (meta && meta.metadata_found !== false && meta.title) {
         importedMeta = meta;
-        document.getElementById("previewBox").classList.remove("hidden");
-        document.getElementById("previewTitle").textContent = meta.title;
+        $("previewBox").classList.remove("hidden");
+        $("previewTitle").textContent = meta.title;
         // v5 compatibility: Edge Function v5 returns the final URL as source_url.
-        const productUrl = meta.source_url || meta.url || importedUrl;
-        document.getElementById("previewUrl").textContent = productUrl;
-        document.getElementById("previewUrl").href = safeHttp(productUrl) || "#";
+        const productUrl = safeHttp(meta.source_url || meta.url || importedUrl);
+        if (productUrl) {
+          $("previewUrl").textContent = shopName(productUrl);
+          $("previewUrl").href = productUrl;
+        }
+        $("previewImage").innerHTML = pictureInside({ name: meta.title, source_image_url: meta.image });
         const numericPrice = normalizePrice(meta.price);
-        if (numericPrice !== null) {
-          document.getElementById("previewPrice").textContent = `€${numericPrice.toFixed(2)}`;
-        }
-        if (safeHttp(meta.image)) {
-          const img = document.createElement("img");
-          img.src = safeHttp(meta.image); img.alt = "Product image";
-          document.getElementById("previewImage").replaceChildren(img);
-          document.getElementById("previewImage").classList.remove("hidden");
-        }
+        if (numericPrice !== null) $("previewPrice").textContent = euro(numericPrice);
+        else $("manualPriceGroup").classList.remove("hidden"); // the save uses this when the page gave no price
       } else {
-        document.getElementById("manualEntry").classList.remove("hidden");
-        if (meta && meta.warning) {
-          showError(meta.warning);
-        }
+        $("manualNote").classList.remove("hidden");
+        $("manualTitleGroup").classList.remove("hidden");
+        $("manualPriceGroup").classList.remove("hidden");
+        if (meta && meta.warning) showError(meta.warning);
       }
-
-      // Classification buttons
-      document.querySelectorAll(".classification-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".classification-btn").forEach(b => b.classList.remove("selected"));
-          btn.classList.add("selected");
-          selectedClassification = btn.dataset.class;
-          document.getElementById("saveImportBtn").disabled = false;
-
-          // Show shopping type selection only for "shopping" classification
-          const shoppingTypeGroup = document.getElementById("importShoppingTypeGroup");
-          if (btn.dataset.class === "shopping") {
-            shoppingTypeGroup.classList.remove("hidden");
-          } else {
-            shoppingTypeGroup.classList.add("hidden");
-          }
-
-          // Quantity + parent only apply to owned gear
-          const ownedExtras = document.getElementById("importOwnedExtras");
-          if (btn.dataset.class === "owned") {
-            ownedExtras.classList.remove("hidden");
-          } else {
-            ownedExtras.classList.add("hidden");
-          }
-        });
-      });
-
-      // Import shopping type buttons
-      document.querySelectorAll(".import-type-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".import-type-btn").forEach(b => b.classList.remove("import-type-btn-active"));
-          btn.classList.add("import-type-btn-active");
-          selectedImportShoppingType = btn.dataset.type;
-        });
-      });
-
-      // Save button
-      document.getElementById("saveImportBtn").addEventListener("click", saveImport);
-      document.getElementById("cancelImportBtn").addEventListener("click", () => {
-        window.history.pushState({}, "", window.location.pathname);
-        location.reload();
-      });
-      document.getElementById("homeImportBtn").addEventListener("click", () => {
-        window.history.pushState({}, "", window.location.pathname);
-        location.reload();
-      });
     }
 
     // Save imported item
     async function saveImport() {
-      if (!selectedClassification) {
-        showError("Please select a classification.");
-        return;
-      }
+      const brand = $("importBrand").value.trim();
+      const notes = $("importNotes").value.trim();
 
-      const brand = document.getElementById("importBrand").value.trim();
-      const notes = document.getElementById("importNotes").value.trim();
-
-      let title = importedMeta ? importedMeta.title : document.getElementById("manualTitle").value.trim();
+      const title = importedMeta ? importedMeta.title : $("manualTitle").value.trim();
       // v5 compatibility: coerce the string price to a number before saving.
       let price = importedMeta ? normalizePrice(importedMeta.price) : null;
-      if (price === null) {
-        price = normalizePrice(document.getElementById("manualPrice").value);
-      }
+      if (price === null) price = normalizePrice($("manualPrice").value);
 
       if (!title) {
-        showError("Please enter a title.");
+        showError("Give it a name.");
         return;
       }
 
@@ -1359,215 +945,78 @@
         last_checked_at: new Date().toISOString(),
       };
 
+      $("saveImportBtn").disabled = true;
       try {
         if (selectedClassification === "owned") {
-          // Save to gear_items
-          const gearData = {
+          await saveToSupabase("gear_items", {
             ...commonData,
             name: title,
             category,
             brand: brand || null,
             notes: notes || null,
-            collection: document.getElementById("importCollection").value.trim() || null,
-            quantity: normalizeQuantity(document.getElementById("importQuantity").value),
-            parent_id: document.getElementById("importParent").value || null,
-          };
-          await saveToSupabase("gear_items", gearData);
-          showSuccess("✅ Gear item saved!");
+            collection: $("importCollection").value.trim() || null,
+            quantity: normalizeQuantity($("importQuantity").value),
+            parent_id: $("importParent").value || null,
+          });
         } else {
-          // Save to shopping_items
-          let status;
-          if (selectedClassification === "shopping") {
-            status = selectedImportShoppingType; // Use the selected type (researching or wishlist)
-          } else {
-            status = "researching"; // For "researching" classification
-          }
-          const shopData = {
+          await saveToSupabase("shopping_items", {
             ...commonData,
             name: title,
             category,
-            status,
+            status: selectedClassification,
             priority: "medium",
             estimated_cost: price,
             url: importedUrl,
             notes: notes || null,
-          };
-          await saveToSupabase("shopping_items", shopData);
-          showSuccess(selectedClassification === "shopping" ? "✅ Shopping item saved!" : "✅ Researching item saved!");
+          });
         }
+        showSuccess("Saved");
 
-        // Redirect to main app after short delay
+        // Back to the main app after a short delay
         setTimeout(() => {
           window.history.pushState({}, "", window.location.pathname);
           location.reload();
         }, 1500);
       } catch (err) {
-        showError("Failed to save: " + err.message);
+        showError("Couldn’t save it: " + err.message);
+        $("saveImportBtn").disabled = false;
       }
     }
 
-    // --- Quantity + grouping helpers -------------------------------------
+    // --- Gear -------------------------------------------------------------
 
-    // Change an item's quantity by delta, never below zero.
-    async function changeQuantity(id, delta, buttonEl) {
-      const item = gearCache.find(i => i.id === id);
-      if (!item) return;
-      const next = Math.max(0, normalizeQuantity(item.quantity) + delta);
-      if (next === normalizeQuantity(item.quantity)) return;
+    async function loadGearItems(options = {}) {
+      const { renderList = true } = options;
 
-      if (buttonEl) buttonEl.disabled = true;
-      try {
-        await updateItem("gear_items", id, { quantity: next });
-        item.quantity = next; // keep the cache honest until the reload lands
-        await loadGearItems();
-      } catch (err) {
-        showError("Could not update quantity: " + err.message);
-        if (buttonEl) buttonEl.disabled = false;
+      // Limit raised from the default 50: accessories are rows too, and a child
+      // falling outside the window would silently vanish from under its parent.
+      const items = await loadItems("gear_items", "order=created_at.desc&limit=300");
+      if (items === null) {
+        if (renderList) { $("gearList").innerHTML = LOAD_FAILED; setTab("gear", "–", "", ""); }
+        return;
       }
+      gearCache = items;
+      populateParentPickers();
+      populateCollectionOptions();
+      if (renderList) renderGear();
     }
 
-    // Attach or detach an item from a parent device.
-    async function changeParent(id, parentId) {
-      try {
-        await updateItem("gear_items", id, { parent_id: parentId || null });
-        showSuccess(parentId ? "✅ Grouped" : "✅ Ungrouped");
-        await loadGearItems();
-      } catch (err) {
-        showError("Could not regroup: " + err.message);
-        loadGearItems();
-      }
+    // Distinct collection names, for the item dialog and the add forms
+    function collectionNames() {
+      return [...new Set(gearCache.map(i => (i.collection || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    }
+    function populateCollectionOptions() {
+      $("collectionOptions").innerHTML = collectionNames().map(n => `<option value="${escapeHtml(n)}"></option>`).join("");
     }
 
-    // Fill both add-form datalists with the collection names in use.
-    function populateCollectionOptions(names) {
-      const html = names.map(n => `<option value="${escapeHtml(n)}"></option>`).join("");
-      ["collectionOptions", "collectionOptionsImport"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = html;
-      });
+    function parentOptions(selected, exceptId) {
+      return `<option value="">On its own</option>` + gearCache
+        .filter(i => !i.parent_id && i.id !== exceptId)
+        .map(i => `<option value="${i.id}"${i.id === selected ? " selected" : ""}>${escapeHtml(i.name)}</option>`).join("");
     }
-
-    // Move an item into a different type section.
-    async function changeCollection(id, value, selectEl) {
-      let next = value;
-      if (value === "__new__") {
-        next = (prompt("New type name (e.g. Consumables, Safety, Pistols):") || "").trim();
-        if (!next) { loadGearItems(); return; }
-      }
-      try {
-        await updateItem("gear_items", id, { collection: next || null });
-        showSuccess(next ? `✅ Moved to ${next}` : "✅ Type cleared");
-        await loadGearItems();
-      } catch (err) {
-        showError("Could not change type: " + err.message);
-        loadGearItems();
-      }
-    }
-
-    // --- Multi-select ---------------------------------------------------
-
-    function updateSelectionUi() {
-      const countEl = document.getElementById("selectCount");
-      const delBtn = document.getElementById("bulkDeleteBtn");
-      if (countEl) countEl.textContent = `${selectedIds.size} selected`;
-      if (delBtn) delBtn.disabled = selectedIds.size === 0;
-    }
-
-    function setSelectMode(on) {
-      selectMode = on;
-      document.body.classList.toggle("select-mode", on);
-      if (!on) selectedIds.clear();
-
-      const btn = document.getElementById("selectModeBtn");
-      if (btn) {
-        btn.classList.toggle("active", on);
-        btn.textContent = on ? "✕ Done" : "☑︎ Select";
-      }
-      ["selectAllBtn", "bulkDeleteBtn", "selectCount"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle("hidden", !on);
-      });
-
-      document.querySelectorAll("#gearList .select-box").forEach(box => {
-        box.checked = selectedIds.has(box.dataset.id);
-      });
-      document.querySelectorAll("#gearList li").forEach(li => {
-        const box = li.querySelector(".select-box");
-        li.classList.toggle("selected", !!box && selectedIds.has(box.dataset.id));
-      });
-      updateSelectionUi();
-    }
-
-    // Delete every selected row in one request.
-    async function bulkDeleteSelected() {
-      const ids = [...selectedIds];
-      if (!ids.length) return;
-
-      // Warn about accessories that would be left behind rather than deleted.
-      const selected = new Set(ids);
-      const orphaned = gearCache.filter(
-        i => i.parent_id && selected.has(i.parent_id) && !selected.has(i.id)
-      ).length;
-
-      let message = `Delete ${ids.length} item${ids.length !== 1 ? 's' : ''}?`;
-      if (orphaned > 0) {
-        message += `\n\n${orphaned} attached item${orphaned !== 1 ? 's' : ''} will be kept, but will become standalone.`;
-      }
-      if (!confirm(message)) return;
-
-      const btn = document.getElementById("bulkDeleteBtn");
-      if (btn) { btn.disabled = true; btn.textContent = "Deleting..."; }
-
-      try {
-        await deleteItems("gear_items", ids);
-        selectedIds.clear();
-        showSuccess(`✅ Deleted ${ids.length} item${ids.length !== 1 ? 's' : ''}`);
-        setSelectMode(false);
-        await loadGearItems();
-      } catch (err) {
-        showError("Bulk delete failed: " + err.message);
-        await loadGearItems();
-      } finally {
-        if (btn) btn.textContent = "Delete";
-        updateSelectionUi();
-      }
-    }
-
-    function initGearToolbar() {
-      const selectBtn = document.getElementById("selectModeBtn");
-      if (selectBtn) {
-        selectBtn.addEventListener("click", () => setSelectMode(!selectMode));
-      }
-      const allBtn = document.getElementById("selectAllBtn");
-      if (allBtn) {
-        allBtn.addEventListener("click", () => {
-          // "All" means every row currently rendered, collapsed children included.
-          const allSelected = gearCache.length > 0 && selectedIds.size === gearCache.length;
-          selectedIds = allSelected ? new Set() : new Set(gearCache.map(i => i.id));
-          allBtn.textContent = allSelected ? "Select all" : "Select none";
-          setSelectMode(true);
-        });
-      }
-      const delBtn = document.getElementById("bulkDeleteBtn");
-      if (delBtn) delBtn.addEventListener("click", bulkDeleteSelected);
-      updateSelectionUi();
-    }
-
     // Fill the "Part of" dropdowns on the add forms with current top-level items.
     function populateParentPickers() {
-      const candidates = gearCache.filter(i => !i.parent_id);
-      const optionsHtml = '<option value="">— Standalone item —</option>' +
-        candidates.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
-
-      ["gearParent", "importParent"].forEach(selectId => {
-        const el = document.getElementById(selectId);
-        if (!el) return;
-        const previous = el.value;
-        el.innerHTML = optionsHtml;
-        if (previous && candidates.some(c => c.id === previous)) {
-          el.value = previous;
-        }
-      });
+      ["gearParent", "importParent"].forEach(id => { $(id).innerHTML = parentOptions($(id).value); });
     }
 
     // Totals for a parent device and everything attached to it.
@@ -1575,108 +1024,33 @@
       const all = [parent, ...children];
       return {
         units: all.reduce((sum, i) => sum + normalizeQuantity(i.quantity), 0),
-        value: all.reduce(
-          (sum, i) => sum + (normalizePrice(i.price) || 0) * normalizeQuantity(i.quantity),
-          0
-        ),
+        value: all.reduce((sum, i) => sum + (normalizePrice(i.price) || 0) * normalizeQuantity(i.quantity), 0),
       };
     }
 
-    // One gear card. `isChild` indents it under its parent; `childCount` > 0
-    // means it is a parent device and cannot itself be nested.
-    // `group` carries the collapse state and rolled-up totals for a parent.
-    function renderGearCard(item, isChild, childCount, parentCandidates, group, collectionNames) {
+    const gearAbout = item => [CATEGORY_NAMES[item.category] || item.category, item.brand].filter(Boolean).join(", ");
+
+    function gearRow(item) {
       const qty = normalizeQuantity(item.quantity);
       const unit = normalizePrice(item.price);
-      const lineTotal = unit !== null ? unit * qty : null;
-
-      const classes = [];
-      if (isChild) classes.push("gear-child");
-      if (qty === 0) classes.push("out-of-stock");
-      if (isChild && group && !group.expanded) classes.push("collapsed");
-      if (selectedIds.has(item.id)) classes.push("selected");
-
-      const image = safeHttp(item.source_image_url)
-        ? `<img src="${attr(item.source_image_url)}" alt="Item image" class="item-image" onerror="this.style.display='none'" />`
-        : '<div class="item-image" style="background:#333;"></div>';
-
-      // Only leaf items get a parent picker, which keeps grouping one level deep.
-      let parentPicker = "";
-      if (childCount === 0) {
-        const opts = parentCandidates
-          .filter(c => c.id !== item.id)
-          .map(c => `<option value="${c.id}"${c.id === item.parent_id ? " selected" : ""}>${escapeHtml(c.name)}</option>`)
-          .join("");
-        parentPicker = `<select class="parent-select" data-id="${item.id}">
-              <option value=""${!item.parent_id ? " selected" : ""}>— standalone —</option>${opts}
-            </select>`;
-      }
-
-      // Collection lives on top-level items only. Children are shown inside
-      // their parent's section, so giving them their own picker would let the
-      // list claim an accessory is in a section it isn't rendered in.
-      let collectionPicker = "";
-      if (!isChild) {
-        const opts = collectionNames
-          .map(c => `<option value="${escapeHtml(c)}"${c === item.collection ? " selected" : ""}>${escapeHtml(c)}</option>`)
-          .join("");
-        collectionPicker = `<select class="collection-select" data-id="${item.id}">
-              <option value=""${!item.collection ? " selected" : ""}>— no type —</option>${opts}
-              <option value="__new__">+ new type…</option>
-            </select>`;
-      }
-
       return `
-        <li data-url="${item.source_url || ''}"${isChild && group ? ` data-parent="${group.parentId}"` : ''}${classes.length ? ` class="${classes.join(' ')}"` : ''}>
-          <div class="item-image-wrapper">
-            <input type="checkbox" class="select-box" data-id="${item.id}"${selectedIds.has(item.id) ? ' checked' : ''} />
-            ${image}
-            <div class="item-content">
-              <div class="item-name">${escapeHtml(item.name)}</div>
-              <div class="item-meta">
-                <span class="category-badge">${escapeHtml(item.category || "")}</span>
-                ${item.brand ? `<span style="color:#888;">${escapeHtml(item.brand)}</span>` : ''}
-                ${childCount > 0 && group ? `<button class="group-toggle${group.expanded ? ' open' : ''}" data-group="${item.id}" title="Show or hide attached items"><span class="group-chevron">▶</span>${childCount} attached</button><span class="group-total">${group.units} unit${group.units !== 1 ? 's' : ''} · <strong>€${group.value.toFixed(2)}</strong></span>` : ''}
-              </div>
-              <div class="qty-stepper">
-                <button class="qty-btn" data-id="${item.id}" data-delta="-1" title="Decrease"${qty === 0 ? ' disabled' : ''}>−</button>
-                <span class="qty-value">${qty}</span>
-                <button class="qty-btn" data-id="${item.id}" data-delta="1" title="Increase">+</button>
-                ${qty > 1 && unit !== null ? `<span class="qty-unit">€${unit.toFixed(2)} each</span>` : ''}
-                ${qty === 0 ? '<span class="out-badge">out</span>' : ''}
-              </div>
-              <div>${collectionPicker}${parentPicker}</div>
-            </div>
-            ${lineTotal !== null ? `<div class="item-price">€${lineTotal.toFixed(2)}</div>` : ''}
+        <div class="row${qty === 0 ? " out" : ""}" data-id="${item.id}">
+          <input type="checkbox" class="select-box" aria-label="Select ${escapeHtml(item.name)}"${selectedIds.has(item.id) ? " checked" : ""} />
+          <span class="pic" aria-hidden="true">${pictureInside(item)}</span>
+          <div>
+            <button type="button" class="name">${escapeHtml(item.name)}</button>
+            <p class="about">${qty === 0 ? '<b class="tag">Out</b>' : ""}${escapeHtml(gearAbout(item))}</p>
           </div>
-          <div class="item-actions">
-            <button class="delete-btn" data-table="gear_items" data-id="${item.id}" data-children="${childCount}">×</button>
-          </div>
-        </li>
-      `;
+          <p class="cost">${unit !== null ? euro(unit * qty) : ""}${qty > 1 ? `<span>× ${qty}</span>` : ""}</p>
+        </div>`;
     }
 
-    // Load gear items
-    async function loadGearItems(options = {}) {
-      const { renderList = true } = options;
-
-      // Limit raised from the default 50: accessories are rows too, and a child
-      // falling outside the window would silently vanish from under its parent.
-      const items = await loadItems("gear_items", "order=created_at.desc&limit=300");
-      const list = document.getElementById("gearList");
-      const summaryEl = document.getElementById("gearSummary");
-      if (items === null) {
-        if (renderList) { list.innerHTML = '<li style="color:#e88;">Couldn\'t load this list. The database may be asleep: reload in a minute.</li>'; if (summaryEl) summaryEl.innerHTML = ''; }
-        return;
-      }
-      gearCache = items;
-      populateParentPickers();
-
-      if (!renderList) return;
-
+    function renderGear() {
+      const items = gearCache;
+      const list = $("gearList");
       if (items.length === 0) {
-        list.innerHTML = '<li style="color:#aaa;">No gear items yet.</li>';
-        if (summaryEl) summaryEl.innerHTML = '';
+        list.innerHTML = '<p class="empty">Nothing in the locker yet. Tap Add for the first item.</p>';
+        setTab("gear", 0, euro(0), "");
         return;
       }
 
@@ -1693,13 +1067,6 @@
       // An item whose parent is missing from this page is shown at top level
       // rather than disappearing.
       const topLevel = items.filter(i => !i.parent_id || !byId.has(i.parent_id));
-      const parentCandidates = items.filter(i => !i.parent_id);
-
-      // Distinct collection names, for the per-card pickers and the datalists
-      const collectionNames = [...new Set(
-        items.map(i => (i.collection || "").trim()).filter(Boolean)
-      )].sort((a, b) => a.localeCompare(b));
-      populateCollectionOptions(collectionNames);
 
       // Top-level items are bucketed by collection; children always render
       // with their parent, so they inherit its section.
@@ -1711,205 +1078,269 @@
       });
 
       // Named sections alphabetically, untyped last
-      const sectionKeys = [...sections.keys()]
-        .filter(k => k !== UNTYPED)
-        .sort((a, b) => a.localeCompare(b));
+      const sectionKeys = [...sections.keys()].filter(k => k !== UNTYPED).sort((a, b) => a.localeCompare(b));
       if (sections.has(UNTYPED)) sectionKeys.push(UNTYPED);
 
-      const html = [];
-      sectionKeys.forEach(key => {
-        const parents = sections.get(key);
-
-        // Section stats count parents and everything nested under them
-        let sectionUnits = 0;
-        let sectionValue = 0;
-        let sectionEntries = 0;
-        parents.forEach(parent => {
-          const kids = childrenOf.get(parent.id) || [];
-          const t = groupTotals(parent, kids);
-          sectionUnits += t.units;
-          sectionValue += t.value;
-          sectionEntries += 1 + kids.length;
-        });
-
-        html.push(`
-          <div class="section-head">
-            <span class="section-title${key === UNTYPED ? ' untyped' : ''}">${key === UNTYPED ? 'No type' : escapeHtml(key)}</span>
-            <span class="section-stats">${sectionEntries} item${sectionEntries !== 1 ? 's' : ''} · ${sectionUnits} unit${sectionUnits !== 1 ? 's' : ''} · <strong>€${sectionValue.toFixed(2)}</strong></span>
-          </div>
-        `);
-
-        parents.forEach(parent => {
-          const children = childrenOf.get(parent.id) || [];
-          const group = children.length
-            ? { parentId: parent.id, expanded: expandedGroups.has(parent.id), ...groupTotals(parent, children) }
-            : null;
-          html.push(renderGearCard(parent, false, children.length, parentCandidates, group, collectionNames));
-          children.forEach(child => {
-            html.push(renderGearCard(child, true, (childrenOf.get(child.id) || []).length, parentCandidates, group, collectionNames));
-          });
-        });
-      });
-      list.innerHTML = html.join("");
-
-      // Drop selections for rows that no longer exist
-      const liveIds = new Set(items.map(i => i.id));
-      [...selectedIds].forEach(id => { if (!liveIds.has(id)) selectedIds.delete(id); });
-      document.body.classList.toggle("select-mode", selectMode);
-      updateSelectionUi();
-
       // Drop collapse state for groups that no longer exist
-      const liveParents = new Set(topLevel.filter(p => (childrenOf.get(p.id) || []).length).map(p => p.id));
       let pruned = false;
       [...expandedGroups].forEach(id => {
-        if (!liveParents.has(id)) { expandedGroups.delete(id); pruned = true; }
+        if (!childrenOf.has(id)) { expandedGroups.delete(id); pruned = true; }
       });
       if (pruned) persistExpandedGroups();
 
-      // Totals now account for quantity.
-      const totalUnits = items.reduce((sum, i) => sum + normalizeQuantity(i.quantity), 0);
-      const totalPrice = items.reduce(
-        (sum, i) => sum + (normalizePrice(i.price) || 0) * normalizeQuantity(i.quantity),
-        0
-      );
+      // Drop selections for rows that no longer exist
+      [...selectedIds].forEach(id => { if (!byId.has(id)) selectedIds.delete(id); });
 
-      if (summaryEl) {
-        summaryEl.innerHTML = `
-          <div class="header-summary">
-            ${items.length} entr${items.length !== 1 ? 'ies' : 'y'}${totalUnits !== items.length ? ` · ${totalUnits} units` : ''} ·
-            <span class="header-summary-value">€${totalPrice.toFixed(2)}</span>
-          </div>
-        `;
+      list.innerHTML = sectionKeys.map(key => {
+        // Section figures count parents and everything nested under them
+        let entries = 0;
+        let value = 0;
+        const rows = sections.get(key).map(parent => {
+          const children = childrenOf.get(parent.id) || [];
+          const totals = groupTotals(parent, children);
+          entries += 1 + children.length;
+          value += totals.value;
+          const open = expandedGroups.has(parent.id);
+          return `<div class="item">${gearRow(parent)}${children.length ? `
+            <button type="button" class="group-toggle" data-group="${parent.id}" aria-expanded="${open}">${children.length} attached, ${euro(totals.value)} in all</button>
+            <div class="children${open ? "" : " hidden"}" data-parent="${parent.id}">${children.map(gearRow).join("")}</div>` : ""}</div>`;
+        }).join("");
+        return `<section>
+          <h2 class="section-head">${key === UNTYPED ? "No type" : escapeHtml(key)} <span>${entries}</span><b>${euro(value)}</b></h2>
+          <div class="rows">${rows}</div>
+        </section>`;
+      }).join("");
+      updateSelectionUi();
+
+      const units = items.reduce((sum, i) => sum + normalizeQuantity(i.quantity), 0);
+      const total = items.reduce((sum, i) => sum + (normalizePrice(i.price) || 0) * normalizeQuantity(i.quantity), 0);
+      setTab("gear", items.length, euro(total), `for ${plural(items.length, "item")}${units !== items.length ? `, ${plural(units, "piece")}` : ""}`);
+    }
+
+    // --- One gear item ----------------------------------------------------
+
+    function openItem(id) {
+      openItemId = id;
+      fillItem();
+      openDialog("itemDialog");
+    }
+
+    function fillItem() {
+      const item = gearCache.find(i => i.id === openItemId);
+      if (!item) { closeDialog("itemDialog"); return; }
+      const qty = normalizeQuantity(item.quantity);
+      const unit = normalizePrice(item.price);
+      const children = gearCache.filter(i => i.parent_id === item.id);
+      const parent = gearCache.find(i => i.id === item.parent_id);
+
+      $("itemPic").innerHTML = pictureInside(item);
+      $("itemName").textContent = item.name;
+      $("itemAbout").textContent = [gearAbout(item), unit !== null ? euro(unit) + (qty > 1 ? " each" : "") : ""].filter(Boolean).join(", ");
+      $("qtyValue").textContent = qty;
+      $("qtyLess").disabled = qty === 0;
+      $("qtyMore").disabled = false;
+      $("qtyNote").textContent = qty === 0 ? "Out of stock" : qty > 1 && unit !== null ? euro(unit * qty) + " in all" : "";
+
+      // Type lives on top-level items only. Attached items are shown inside
+      // their parent's section, so giving them their own picker would let the
+      // list claim an accessory is in a section it isn't rendered in.
+      $("itemTypeGroup").classList.toggle("hidden", Boolean(parent));
+      const current = (item.collection || "").trim();
+      $("itemType").innerHTML = `<option value="">No type</option>`
+        + collectionNames().map(n => `<option value="${escapeHtml(n)}"${n === current ? " selected" : ""}>${escapeHtml(n)}</option>`).join("")
+        + `<option value="__new__">New type…</option>`;
+
+      // Only leaf items get a parent picker, which keeps grouping one level deep.
+      $("itemParentGroup").classList.toggle("hidden", children.length > 0);
+      $("itemParent").innerHTML = parentOptions(item.parent_id, item.id);
+
+      $("itemNotes").textContent = item.notes || "";
+      const link = safeHttp(item.source_url);
+      $("itemLink").classList.toggle("hidden", !link);
+      if (link) $("itemLink").href = link; else $("itemLink").removeAttribute("href");
+    }
+
+    // Change an item's quantity by delta, never below zero.
+    async function changeQuantity(id, delta, buttonEl) {
+      const item = gearCache.find(i => i.id === id);
+      if (!item) return;
+      const next = Math.max(0, normalizeQuantity(item.quantity) + delta);
+      if (next === normalizeQuantity(item.quantity)) return;
+
+      $("qtyLess").disabled = $("qtyMore").disabled = true;
+      try {
+        await updateItem("gear_items", id, { quantity: next });
+        item.quantity = next; // keep the cache honest until the reload lands
+        await loadGearItems();
+      } catch (err) {
+        showError("Couldn’t change the quantity: " + err.message);
       }
-
-      // Card tap opens the product link. Steppers and the parent picker are
-      // interactive controls, so they must not trigger it.
-      document.querySelectorAll('#gearList li').forEach(li => {
-        li.addEventListener('click', (e) => {
-          if (e.target.closest('button, select, input, option')) return;
-          if (selectMode) {
-            const box = li.querySelector('.select-box');
-            if (box) { box.checked = !box.checked; box.dispatchEvent(new Event('change', { bubbles: true })); }
-            return;
-          }
-          openSafe(li.dataset.url);
-        });
-      });
-
-      // Checkboxes
-      document.querySelectorAll('#gearList .select-box').forEach(box => {
-        box.addEventListener('click', (e) => e.stopPropagation());
-        box.addEventListener('change', () => {
-          if (box.checked) selectedIds.add(box.dataset.id);
-          else selectedIds.delete(box.dataset.id);
-          const li = box.closest('li');
-          if (li) li.classList.toggle('selected', box.checked);
-          updateSelectionUi();
-        });
-      });
-
-      // Collection pickers
-      document.querySelectorAll('#gearList .collection-select').forEach(sel => {
-        sel.addEventListener('click', (e) => e.stopPropagation());
-        sel.addEventListener('change', (e) => {
-          e.stopPropagation();
-          changeCollection(sel.dataset.id, sel.value, sel);
-        });
-      });
-
-      // Group collapse toggles
-      document.querySelectorAll('#gearList .group-toggle').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          toggleGroup(btn.dataset.group);
-        });
-      });
-
-      // Quantity steppers
-      document.querySelectorAll('#gearList .qty-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          changeQuantity(btn.dataset.id, Number(btn.dataset.delta), btn);
-        });
-      });
-
-      // Parent pickers
-      document.querySelectorAll('#gearList .parent-select').forEach(sel => {
-        sel.addEventListener('click', (e) => e.stopPropagation());
-        sel.addEventListener('change', (e) => {
-          e.stopPropagation();
-          changeParent(sel.dataset.id, sel.value);
-        });
-      });
-
-      // Delete
-      document.querySelectorAll('#gearList .delete-btn').forEach(btn => {
-        btn.addEventListener('click', async (e) => {
-          e.stopPropagation();
-          const childCount = Number(btn.dataset.children || 0);
-          const message = childCount > 0
-            ? `Delete this item?\n\nIts ${childCount} attached item${childCount !== 1 ? 's' : ''} will be kept, but will become standalone.`
-            : 'Delete this item?';
-          if (confirm(message)) {
-            try {
-              await deleteItem(btn.dataset.table, btn.dataset.id);
-              showSuccess('Item deleted');
-              loadGearItems();
-            } catch (err) {
-              showError('Failed to delete: ' + err.message);
-            }
-          }
-        });
-      });
+      fillItem();
+      if (!buttonEl.disabled) buttonEl.focus();
     }
 
-    // Render one shopping/wishlist/purchased card
-    function renderShopCard(item, purchased = false) {
+    // Attach or detach an item from a parent device.
+    async function changeParent(id, parentId) {
+      try {
+        await updateItem("gear_items", id, { parent_id: parentId || null });
+        showSuccess(parentId ? "Attached" : "On its own now");
+      } catch (err) {
+        showError("Couldn’t move it: " + err.message);
+      }
+      await loadGearItems();
+      fillItem();
+    }
+
+    // Move an item into a different type section.
+    async function changeCollection(id, value) {
+      let next = value;
+      if (value === "__new__") {
+        next = (prompt("New type name (for example Consumables, Safety or Pistols):") || "").trim();
+        if (!next) { fillItem(); return; }
+      }
+      try {
+        await updateItem("gear_items", id, { collection: next || null });
+        showSuccess(next ? `Moved to ${next}` : "Type cleared");
+      } catch (err) {
+        showError("Couldn’t change the type: " + err.message);
+      }
+      await loadGearItems();
+      fillItem();
+    }
+
+    async function deleteOpenItem() {
+      const id = openItemId;
+      const childCount = gearCache.filter(i => i.parent_id === id).length;
+      const message = childCount > 0
+        ? `Delete this item?\n\nIts ${childCount} attached item${childCount !== 1 ? "s" : ""} will be kept, but will become standalone.`
+        : "Delete this item?";
+      if (!confirm(message)) return;
+      try {
+        await deleteItem("gear_items", id);
+        closeDialog("itemDialog");
+        showSuccess("Deleted");
+        loadGearItems();
+      } catch (err) {
+        showError("Couldn’t delete it: " + err.message);
+      }
+    }
+
+    // --- Multi-select -----------------------------------------------------
+
+    function updateSelectionUi() {
+      $("selectCount").textContent = `${selectedIds.size} selected`;
+      $("bulkDeleteBtn").disabled = selectedIds.size === 0;
+      // "All" means every row, collapsed children included.
+      $("selectAllBtn").textContent = gearCache.length > 0 && selectedIds.size === gearCache.length ? "Select none" : "Select all";
+    }
+
+    function setSelectMode(on) {
+      selectMode = on;
+      document.body.classList.toggle("select-mode", on);
+      $("selectBar").classList.toggle("hidden", !on);
+      if (!on) selectedIds.clear();
+      document.querySelectorAll("#gearList .select-box").forEach(box => { box.checked = selectedIds.has(box.closest(".row").dataset.id); });
+      updateSelectionUi();
+    }
+
+    // Delete every selected row in one request.
+    async function bulkDeleteSelected() {
+      const ids = [...selectedIds];
+      if (!ids.length) return;
+
+      // Warn about accessories that would be left behind rather than deleted.
+      const selected = new Set(ids);
+      const orphaned = gearCache.filter(i => i.parent_id && selected.has(i.parent_id) && !selected.has(i.id)).length;
+
+      let message = `Delete ${plural(ids.length, "item")}?`;
+      if (orphaned > 0) message += `\n\n${plural(orphaned, "attached item")} will be kept, but will become standalone.`;
+      if (!confirm(message)) return;
+
+      $("bulkDeleteBtn").disabled = true;
+      try {
+        await deleteItems("gear_items", ids);
+        setSelectMode(false);
+        showSuccess(`Deleted ${plural(ids.length, "item")}`);
+      } catch (err) {
+        showError("Couldn’t delete them: " + err.message);
+      }
+      await loadGearItems();
+    }
+
+    // --- Shopping ---------------------------------------------------------
+
+    function shopRow(item, purchased) {
       const price = normalizePrice(item.estimated_cost);
+      const link = safeHttp(item.url);
+      const target = `href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer"`;
+      const about = [
+        escapeHtml(CATEGORY_NAMES[item.category] || item.category || ""),
+        link ? `<a ${target}>${escapeHtml(shopName(link))}</a>` : "",
+      ].filter(Boolean).join(", ");
+      const notes = item.notes || item.reason;
       return `
-        <li data-url="${attr(item.url)}"${purchased ? ' class="purchased-item"' : ''}>
-          <div class="item-image-wrapper">
-            ${safeHttp(item.source_image_url) ? `<img src="${attr(item.source_image_url)}" alt="Item image" class="item-image" onerror="this.style.display='none'" />` : '<div class="item-image" style="background:#333;"></div>'}
-            <div class="item-content">
-              <div class="item-name">${escapeHtml(item.name)}</div>
-              <div class="item-meta">
-                <span class="category-badge">${escapeHtml(item.category || "")}</span>
-                ${purchased && item.purchased_on ? `<span class="status-badge purchased">${formatShortDate(item.purchased_on)}</span>` : ''}
-              </div>
+        <div class="item row${purchased ? " bought" : ""}">
+          ${link ? `<a class="pic" tabindex="-1" aria-hidden="true" ${target}>${pictureInside(item)}</a>` : `<span class="pic" aria-hidden="true">${pictureInside(item)}</span>`}
+          <div>
+            <h3 class="name">${escapeHtml(item.name)}</h3>
+            <p class="about">${item.priority === "high" && !purchased ? '<b class="tag">High</b>' : ""}${about}${purchased && item.purchased_on ? `<span>Bought ${formatShortDate(item.purchased_on)}</span>` : ""}${notes ? `<span>${escapeHtml(notes)}</span>` : ""}</p>
+            <div class="do">
+              ${purchased ? "" : `<button type="button" data-buy="${item.id}">Mark purchased</button>`}
+              <button type="button" data-delete="${item.id}">Delete</button>
             </div>
-            ${price ? `<div class="item-price">€${price.toFixed(2)}</div>` : ''}
           </div>
-          <div class="item-actions">
-            ${purchased ? '' : `<button class="purchase-btn" data-id="${item.id}" title="Mark as purchased">✓</button>`}
-            <button class="delete-btn" data-table="shopping_items" data-id="${item.id}" title="Delete">×</button>
-          </div>
-        </li>
-      `;
+          <p class="cost">${price ? euro(price) : ""}</p>
+        </div>`;
     }
 
-    // Render a list section plus its header summary
-    function renderShopSection(listId, summaryId, items, emptyText, purchased = false) {
-      const list = document.getElementById(listId);
-      const summaryEl = document.getElementById(summaryId);
-      if (items.length === 0) {
-        list.innerHTML = `<li style="color:#aaa;">${emptyText}</li>`;
-        summaryEl.innerHTML = '';
+    const shopTotal = items => items.reduce((sum, item) => sum + (normalizePrice(item.estimated_cost) || 0), 0);
+
+    function shopSection(title, items, emptyText) {
+      return `<section>
+        <h2 class="section-head">${title} <span>${items.length}</span>${items.length ? `<b>${euro(shopTotal(items))}</b>` : ""}</h2>
+        ${items.length ? `<div class="rows">${items.map(item => shopRow(item, false)).join("")}</div>` : `<p class="empty">${emptyText}</p>`}
+      </section>`;
+    }
+
+    async function loadShoppingItems() {
+      // Load active and purchased separately so purchased history never
+      // pushes active items out of the result limit.
+      const [activeItems, purchasedItems] = await Promise.all([
+        loadItems("shopping_items", "purchased=eq.false&order=created_at.desc&limit=100"),
+        loadItems("shopping_items", "purchased=eq.true&order=purchased_on.desc.nullslast&limit=20"),
+      ]);
+      if (activeItems === null || purchasedItems === null) {
+        $("shoppingTab").innerHTML = LOAD_FAILED;
+        setTab("shopping", "–", "", "");
         return;
       }
-      list.innerHTML = items.map(item => renderShopCard(item, purchased)).join("");
-      const total = items.reduce((sum, item) => sum + (normalizePrice(item.estimated_cost) || 0), 0);
-      summaryEl.innerHTML = `
-        <div class="header-summary">
-          ${items.length} item${items.length !== 1 ? 's' : ''} ·
-          <span class="header-summary-value">€${total.toFixed(2)}</span>
-        </div>
-      `;
+
+      shoppingCache = {};
+      [...activeItems, ...purchasedItems].forEach(item => { shoppingCache[item.id] = item; });
+
+      const toBuy = activeItems.filter(item => item.status === "researching");
+      const wishes = activeItems.filter(item => item.status === "wishlist");
+      $("shoppingTab").innerHTML = shopSection("To buy", toBuy, "Nothing to buy right now.")
+        + shopSection("Wishlist", wishes, "No wishes yet.")
+        + (purchasedItems.length ? `<details id="purchasedBox"${purchasedOpen ? " open" : ""}>
+            <summary class="section-head">Purchased <span>${purchasedItems.length}</span><b>${euro(shopTotal(purchasedItems))}</b></summary>
+            <div class="rows">${purchasedItems.map(item => shopRow(item, true)).join("")}</div>
+          </details>` : "");
+
+      const listed = [...toBuy, ...wishes];
+      setTab("shopping", listed.length, euro(shopTotal(listed)), `for ${toBuy.length} to buy and ${wishes.length} ${wishes.length === 1 ? "wish" : "wishes"}`);
     }
 
     // Mark a shopping/wishlist item as purchased, optionally copying it into Gear
-    async function markPurchased(item) {
-      if (!confirm(`Mark "${item.name}" as purchased?`)) return;
-      const addToGear = confirm("Also add it to your Gear?\n\nOK = add to Gear\nCancel = only mark as purchased");
+    function askPurchased(id) {
+      buyingId = id;
+      $("buyName").textContent = shoppingCache[id].name;
+      openDialog("buyDialog");
+    }
+
+    async function markPurchased(addToGear) {
+      const item = shoppingCache[buyingId];
+      closeDialog("buyDialog");
       const today = todayLocal();
       let gearSaved = false;
 
@@ -1931,284 +1362,213 @@
 
         await updateItem("shopping_items", item.id, { purchased: true, purchased_on: today });
 
-        showSuccess(addToGear ? "✅ Purchased and added to Gear" : "✅ Marked as purchased");
+        showSuccess(addToGear ? "Purchased and added to your gear" : "Marked as purchased");
         loadShoppingItems();
         if (addToGear) loadGearItems();
       } catch (err) {
         if (gearSaved) {
-          showError("Added to Gear, but couldn't mark the shopping item as purchased: " + err.message);
+          showError("Added to your gear, but couldn’t mark it as purchased: " + err.message);
           loadGearItems();
         } else {
-          showError("Failed to mark as purchased: " + err.message);
+          showError("Couldn’t mark it as purchased: " + err.message);
         }
       }
     }
 
-    // Load shopping items
-    async function loadShoppingItems() {
-      // Load active and purchased separately so purchased history never
-      // pushes active items out of the result limit.
-      const [activeItems, purchasedItems] = await Promise.all([
-        loadItems("shopping_items", "purchased=eq.false&order=created_at.desc&limit=100"),
-        loadItems("shopping_items", "purchased=eq.true&order=purchased_on.desc.nullslast&limit=20"),
-      ]);
-      if (activeItems === null || purchasedItems === null) {
-        for (const [listId, sumId] of [["shoppingList", "shoppingListSummary"], ["wishlist", "wishlistSummary"], ["purchasedList", "purchasedSummary"]]) {
-          const list = document.getElementById(listId), sum = document.getElementById(sumId);
-          if (list) list.innerHTML = '<li style="color:#e88;">Couldn\'t load this list. The database may be asleep: reload in a minute.</li>';
-          if (sum) sum.innerHTML = '';
-        }
+    async function deleteFrom(table, id, question, reload) {
+      if (!confirm(question)) return;
+      try {
+        await deleteItem(table, id);
+        showSuccess("Deleted");
+        reload();
+      } catch (err) {
+        showError("Couldn’t delete it: " + err.message);
+      }
+    }
+
+    // --- Events -----------------------------------------------------------
+
+    // The database stores a date without a time as midnight.
+    const eventTime = event => /T(?!00:00)/.test(event.event_date)
+      ? new Date(event.event_date).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : "";
+
+    function eventRow(event) {
+      const date = new Date(event.event_date);
+      const part = options => date.toLocaleDateString("en-GB", options);
+      const thisYear = date.getFullYear() === new Date().getFullYear();
+      return `
+        <div class="item row">
+          <p class="day">${part({ weekday: "short" })}<b>${date.getDate()}</b>${part({ month: "short" })}${thisYear ? "" : " " + date.getFullYear()}</p>
+          <div>
+            <h3 class="name">${escapeHtml(event.name)}</h3>
+            <p class="about">${escapeHtml([EVENT_NAMES[event.event_type] || event.event_type, eventTime(event), event.location].filter(Boolean).join(", "))}${event.description ? `<span>${escapeHtml(event.description)}</span>` : ""}</p>
+            <div class="do"><button type="button" data-delete="${event.id}">Delete</button></div>
+          </div>
+        </div>`;
+    }
+
+    async function loadEvents() {
+      const events = await loadItems("airsoft_events");
+      if (events === null) {
+        $("eventsTab").innerHTML = LOAD_FAILED;
+        setTab("events", "–", "", "");
         return;
       }
 
-      shoppingCache = {};
-      [...activeItems, ...purchasedItems].forEach(item => { shoppingCache[item.id] = item; });
+      events.sort((a, b) => new Date(a.event_date) - new Date(b.event_date));
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const coming = events.filter(e => new Date(e.event_date) >= today);
+      const past = events.filter(e => new Date(e.event_date) < today).reverse();
 
-      const shoppingItems = activeItems.filter(item => item.status === "researching");
-      const wishlistItems = activeItems.filter(item => item.status === "wishlist");
+      $("eventsTab").innerHTML = (coming.length
+        ? `<h2 class="section-head">Coming up <span>${coming.length}</span></h2><div class="rows">${coming.map(eventRow).join("")}</div>`
+        : '<p class="empty">Nothing planned. Tap Add for a game, a practice or a maintenance day.</p>')
+        + (past.length ? `<details><summary class="section-head">Past <span>${past.length}</span></summary><div class="rows">${past.map(eventRow).join("")}</div></details>` : "");
 
-      renderShopSection("shoppingList", "shoppingListSummary", shoppingItems, "No items to buy yet.");
-      renderShopSection("wishlist", "wishlistSummary", wishlistItems, "No wishlist items yet.");
-      renderShopSection("purchasedList", "purchasedSummary", purchasedItems, "Nothing purchased yet.", true);
-
-      ['shoppingList', 'wishlist', 'purchasedList'].forEach(listId => {
-        // Open product link when the card (not a control) is tapped
-        document.querySelectorAll(`#${listId} li`).forEach(li => {
-          li.addEventListener('click', (e) => {
-            if (e.target.closest('button, select, input, option')) return;
-            openSafe(li.dataset.url);
-          });
-        });
-
-        // Purchase handlers
-        document.querySelectorAll(`#${listId} .purchase-btn`).forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const item = shoppingCache[btn.dataset.id];
-            if (item) markPurchased(item);
-          });
-        });
-
-        // Delete handlers
-        document.querySelectorAll(`#${listId} .delete-btn`).forEach(btn => {
-          btn.addEventListener('click', async (e) => {
-            e.stopPropagation();
-            if (confirm('Delete this item?')) {
-              try {
-                await deleteItem('shopping_items', btn.dataset.id);
-                showSuccess('Item deleted');
-                loadShoppingItems();
-              } catch (err) {
-                showError('Failed to delete: ' + err.message);
-              }
-            }
-          });
-        });
-      });
+      const next = coming[0];
+      setTab("events", coming.length,
+        next ? new Date(next.event_date).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", "") : "No events",
+        next ? [next.name, eventTime(next)].filter(Boolean).join(", ") : "");
     }
 
-    // Escape HTML
-    function escapeHtml(text) {
-      const div = document.createElement("div");
-      div.textContent = text;
-      return div.innerHTML;
-    }
+    // --- Main app ---------------------------------------------------------
 
-    // Links and pictures come from shop pages: only absolute http(s) addresses get
-    // into the page, and always escaped, so a crafted link can't run as code.
-    function safeHttp(u) {
-      try {
-        const url = new URL(String(u || ""));
-        return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
-      } catch { return ""; }
-    }
-    function attr(u) {
-      return safeHttp(u).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-    function openSafe(u) {
-      const url = safeHttp(u);
-      if (url) window.open(url, "_blank", "noopener");
-    }
-
-    // Initialize main app tabs
     function initMainApp() {
-      document.querySelectorAll(".nav-tab").forEach(tab => {
-        tab.addEventListener("click", () => {
-          hideAllTabs();
-          tab.classList.add("active");
-          const tabName = tab.dataset.tab;
-          if (tabName === "gear") document.getElementById("gearTab").classList.remove("hidden");
-          if (tabName === "shopping") document.getElementById("shoppingTab").classList.remove("hidden");
-          if (tabName === "sessions") document.getElementById("sessionsTab").classList.remove("hidden");
-          if (tabName === "events") document.getElementById("eventsTab").classList.remove("hidden");
+      $("menuBtn").addEventListener("click", () => toggleMenu());
+      document.addEventListener("click", e => { if (!e.target.closest(".menu")) toggleMenu(false); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") toggleMenu(false); });
+      document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => switchTab(tab.dataset.tab)));
+      $("addBtn").addEventListener("click", () => openDialog({ gear: "gearDialog", shopping: "shopDialog", events: "eventDialog" }[currentTab]));
+
+      // Dialogs: Cancel/Done, a tap beside the panel, and Escape all close them; forms start blank next time
+      document.querySelectorAll("dialog").forEach(dialog => {
+        dialog.addEventListener("click", e => { if (e.target.closest("[data-close]") || (e.target === dialog && isOutside(e, dialog))) dialog.close(); });
+        dialog.addEventListener("close", () => {
+          const form = dialog.querySelector("form");
+          if (form) form.reset();
         });
       });
+      $("gearDialog").addEventListener("close", () => clearCategoryError("gearCategory"));
+      $("shopDialog").addEventListener("close", () => { clearCategoryError("shopCategory"); setShoppingType("researching"); });
 
-      // Save gear button
-      document.getElementById("saveGearBtn").addEventListener("click", async () => {
-        const name = document.getElementById("gearName").value.trim();
-        if (!name) {
-          showError("Please enter a name.");
-          return;
-        }
+      // Gear list: a tap opens the item, or ticks it while selecting several
+      $("gearList").addEventListener("click", e => {
+        const toggle = e.target.closest(".group-toggle");
+        if (toggle) { toggleGroup(toggle.dataset.group); return; }
+        const row = e.target.closest(".row");
+        if (!row) return;
+        if (!selectMode) { openItem(row.dataset.id); return; }
+        const box = row.querySelector(".select-box");
+        if (e.target !== box) box.checked = !box.checked;
+        if (box.checked) selectedIds.add(row.dataset.id); else selectedIds.delete(row.dataset.id);
+        updateSelectionUi();
+      });
+
+      // One gear item
+      $("qtyLess").addEventListener("click", e => changeQuantity(openItemId, -1, e.currentTarget));
+      $("qtyMore").addEventListener("click", e => changeQuantity(openItemId, 1, e.currentTarget));
+      $("itemType").addEventListener("change", e => changeCollection(openItemId, e.target.value));
+      $("itemParent").addEventListener("change", e => changeParent(openItemId, e.target.value));
+      $("itemDelete").addEventListener("click", deleteOpenItem);
+
+      // Selecting several
+      $("selectModeBtn").addEventListener("click", () => { toggleMenu(false); setSelectMode(true); });
+      $("selectDoneBtn").addEventListener("click", () => setSelectMode(false));
+      $("selectAllBtn").addEventListener("click", () => {
+        const all = selectedIds.size === gearCache.length;
+        selectedIds = all ? new Set() : new Set(gearCache.map(i => i.id));
+        setSelectMode(true);
+      });
+      $("bulkDeleteBtn").addEventListener("click", bulkDeleteSelected);
+
+      // Shopping and events lists
+      $("shoppingTab").addEventListener("click", e => {
+        const btn = e.target.closest("[data-buy], [data-delete]");
+        if (!btn) return;
+        if (btn.dataset.buy) askPurchased(btn.dataset.buy);
+        else deleteFrom("shopping_items", btn.dataset.delete, "Delete this item?", loadShoppingItems);
+      });
+      $("shoppingTab").addEventListener("toggle", e => { if (e.target.id === "purchasedBox") purchasedOpen = e.target.open; }, true);
+      $("eventsTab").addEventListener("click", e => {
+        const btn = e.target.closest("[data-delete]");
+        if (btn) deleteFrom("airsoft_events", btn.dataset.delete, "Delete this event?", loadEvents);
+      });
+      $("buyAndAdd").addEventListener("click", () => markPurchased(true));
+      $("buyOnly").addEventListener("click", () => markPurchased(false));
+
+      // Save gear
+      $("gearForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const name = $("gearName").value.trim();
+        if (!name) { showError("Give it a name."); $("gearName").focus(); return; }
         const category = requireCategory("gearCategory");
         if (!category) return;
-        const gearData = {
+        save("gearDialog", "gear_items", {
           name,
           category,
-          brand: document.getElementById("gearBrand").value.trim() || null,
-          notes: document.getElementById("gearNotes").value.trim() || null,
-          collection: document.getElementById("gearCollection").value.trim() || null,
-          quantity: normalizeQuantity(document.getElementById("gearQuantity").value),
-          parent_id: document.getElementById("gearParent").value || null,
-          price: normalizePrice(document.getElementById("gearPrice").value),
-        };
-        try {
-          await saveToSupabase("gear_items", gearData);
-          showSuccess("✅ Gear item saved!");
-          document.getElementById("gearName").value = "";
-          document.getElementById("gearCategory").value = "";
-          document.getElementById("gearBrand").value = "";
-          document.getElementById("gearNotes").value = "";
-          document.getElementById("gearPrice").value = "";
-          document.getElementById("gearQuantity").value = "1";
-          document.getElementById("gearCollection").value = "";
-          document.getElementById("gearParent").value = "";
-          loadGearItems();
-        } catch (err) {
-          showError("Failed to save: " + err.message);
-        }
+          brand: $("gearBrand").value.trim() || null,
+          notes: $("gearNotes").value.trim() || null,
+          collection: $("gearCollection").value.trim() || null,
+          quantity: normalizeQuantity($("gearQuantity").value),
+          parent_id: $("gearParent").value || null,
+          price: normalizePrice($("gearPrice").value),
+        }, loadGearItems);
       });
 
-      // Type button handlers
-      document.getElementById("typeShoppingBtn").addEventListener("click", () => {
-        selectedShoppingType = "researching";
-        document.getElementById("typeShoppingBtn").classList.add("type-btn-active");
-        document.getElementById("typeWishlistBtn").classList.remove("type-btn-active");
-      });
-      document.getElementById("typeWishlistBtn").addEventListener("click", () => {
-        selectedShoppingType = "wishlist";
-        document.getElementById("typeWishlistBtn").classList.add("type-btn-active");
-        document.getElementById("typeShoppingBtn").classList.remove("type-btn-active");
-      });
-
-      // Save shopping button
-      document.getElementById("saveShopBtn").addEventListener("click", async () => {
-        const name = document.getElementById("shopName").value.trim();
-        if (!name) {
-          showError("Please enter a name.");
-          return;
-        }
+      // Save shopping
+      document.querySelectorAll(".type-btn").forEach(btn => btn.addEventListener("click", () => setShoppingType(btn.dataset.type)));
+      $("shopForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const name = $("shopName").value.trim();
+        if (!name) { showError("Give it a name."); $("shopName").focus(); return; }
         const category = requireCategory("shopCategory");
         if (!category) return;
-        const shopData = {
+        save("shopDialog", "shopping_items", {
           name,
           category,
-          priority: document.getElementById("shopPriority").value,
-          estimated_cost: document.getElementById("shopEstCost").value ? parseFloat(document.getElementById("shopEstCost").value) : null,
-          reason: document.getElementById("shopReason").value.trim() || null,
-          url: document.getElementById("shopUrl").value.trim() || null,
+          priority: $("shopPriority").value,
+          estimated_cost: $("shopEstCost").value ? parseFloat($("shopEstCost").value) : null,
+          reason: $("shopReason").value.trim() || null,
+          url: $("shopUrl").value.trim() || null,
           status: selectedShoppingType,
-        };
-        try {
-          await saveToSupabase("shopping_items", shopData);
-          showSuccess("✅ Item saved!");
-          document.getElementById("shopName").value = "";
-          document.getElementById("shopCategory").value = "";
-          document.getElementById("shopEstCost").value = "";
-          document.getElementById("shopReason").value = "";
-          document.getElementById("shopUrl").value = "";
-          loadShoppingItems();
-        } catch (err) {
-          showError("Failed to save: " + err.message);
-        }
+        }, loadShoppingItems);
       });
 
-      // Event handlers
-      document.getElementById("saveEventBtn").addEventListener("click", async () => {
-        const name = document.getElementById("eventName").value.trim();
-        const date = document.getElementById("eventDate").value;
-        if (!name || !date) {
-          showError("Please enter event name and date.");
-          return;
-        }
-        const eventData = {
+      // Save event
+      $("eventForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const name = $("eventName").value.trim();
+        const date = $("eventDate").value;
+        if (!name || !date) { showError("Give it a name and a date."); $(name ? "eventDate" : "eventName").focus(); return; }
+        save("eventDialog", "airsoft_events", {
           name,
-          event_date: date + (document.getElementById("eventTime").value ? `T${document.getElementById("eventTime").value}` : ""),
-          event_type: document.getElementById("eventType").value,
-          location: document.getElementById("eventLocation").value.trim() || null,
-          description: document.getElementById("eventDescription").value.trim() || null,
-        };
-        try {
-          await saveToSupabase("airsoft_events", eventData);
-          showSuccess("✅ Event saved!");
-          document.getElementById("eventName").value = "";
-          document.getElementById("eventDate").value = "";
-          document.getElementById("eventTime").value = "";
-          document.getElementById("eventLocation").value = "";
-          document.getElementById("eventDescription").value = "";
-          loadEvents();
-        } catch (err) {
-          showError("Failed to save event: " + err.message);
-        }
+          event_date: date + ($("eventTime").value ? `T${$("eventTime").value}` : ""),
+          event_type: $("eventType").value,
+          location: $("eventLocation").value.trim() || null,
+          description: $("eventDescription").value.trim() || null,
+        }, loadEvents);
       });
+    }
 
-      async function loadEvents() {
-        const events = await loadItems("airsoft_events");
-        const list = document.getElementById("eventsList");
-        if (events === null) { list.innerHTML = '<li style="color:#e88;">Couldn\'t load this list. The database may be asleep: reload in a minute.</li>'; return; }
+    function setShoppingType(type) {
+      selectedShoppingType = type;
+      document.querySelectorAll(".type-btn").forEach(btn => btn.setAttribute("aria-pressed", btn.dataset.type === type));
+    }
 
-        if (events.length === 0) {
-          list.innerHTML = '<li style="color:#aaa;padding:20px;text-align:center;">No upcoming events.</li>';
-          return;
-        }
-
-        // Sort by date
-        events.sort((a, b) => new Date(a.event_date) - new Date(b.event_date));
-
-        list.innerHTML = events.map(event => {
-          const date = new Date(event.event_date);
-          const dateStr = date.toLocaleDateString('en-GB', { weekday: 'short', month: 'short', day: 'numeric' });
-          const timeStr = date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-          const typeEmoji = {
-            'game': '🎯',
-            'maintenance': '🔧',
-            'practice': '🏃',
-            'cleaning': '🧹',
-            'other': '📝'
-          }[event.event_type] || '📝';
-
-          return `
-            <li class="event-item">
-              <div class="event-date">${dateStr}${event.event_date.includes('T') ? ` · ${timeStr}` : ''}</div>
-              <div class="event-name">${escapeHtml(event.name)}</div>
-              <span class="event-type">${typeEmoji} ${escapeHtml(event.event_type || "")}</span>
-              ${event.location ? `<div class="event-location">📍 ${escapeHtml(event.location)}</div>` : ''}
-              ${event.description ? `<div style="font-size:0.9rem;color:#999;margin-top:8px;">${escapeHtml(event.description)}</div>` : ''}
-              <button class="event-delete-btn" data-id="${event.id}">Delete</button>
-            </li>
-          `;
-        }).join("");
-
-        // Delete handlers
-        document.querySelectorAll('.event-delete-btn').forEach(btn => {
-          btn.addEventListener('click', async (e) => {
-            e.stopPropagation();
-            if (confirm('Delete this event?')) {
-              try {
-                await deleteItem('airsoft_events', btn.dataset.id);
-                showSuccess('Event deleted');
-                loadEvents();
-              } catch (err) {
-                showError('Failed to delete: ' + err.message);
-              }
-            }
-          });
-        });
+    // Save a new row from a dialog's form. If it fails, the dialog stays open with everything typed.
+    async function save(dialogId, table, row, reload) {
+      const button = $(dialogId).querySelector(".main");
+      button.disabled = true;
+      try {
+        await saveToSupabase(table, row);
+        closeDialog(dialogId);
+        showSuccess("Saved");
+        reload();
+      } catch (err) {
+        showError("Couldn’t save it: " + err.message);
       }
-
-      loadEvents();
-      initGearToolbar();
+      button.disabled = false;
     }
 
     // ---------------------------------------------------------------
@@ -2222,20 +1582,18 @@
 
     async function authToken() {
       const { data: { session } } = await sb.auth.getSession();
-      if (!session) { showSignIn(); throw new Error("Signed out — please sign in again."); }
+      if (!session) { showSignIn(); throw new Error("Signed out. Please sign in again."); }
       return session.access_token;
     }
 
     function showSignIn() {
       document.getElementById("authScreen").classList.remove("hidden");
-      document.getElementById("signOutBtn").classList.add("hidden");
       document.getElementById("mainApp").classList.add("hidden");
       document.getElementById("importFlow").classList.add("hidden");
     }
 
     function startApp() {
       document.getElementById("authScreen").classList.add("hidden");
-      document.getElementById("signOutBtn").classList.remove("hidden");
       if (appStarted) return;
       appStarted = true;
       initImportFlow();   // a shared ?url= waits here until you've signed in
