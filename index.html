@@ -536,6 +536,8 @@
       replica: "Replica", magazine: "Magazine", holster: "Holster", eye_protection: "Eye protection", face_protection: "Face protection",
       gas: "Gas", bbs: "BBs", battery: "Battery", optic: "Optic", accessory: "Accessory", other: "Other",
     };
+    // Heading for items that have no type of their own
+    const GROUP_NAMES = { ...CATEGORY_NAMES, replica: "Replicas", magazine: "Magazines", holster: "Holsters", accessory: "Accessories" };
     const EVENT_NAMES = { game: "Airsoft game", maintenance: "Maintenance", practice: "Practice session", cleaning: "Cleaning", other: "Other" };
 
     // State
@@ -564,7 +566,6 @@
     let selectMode = false;
     let selectedIds = new Set();
 
-    const UNTYPED = "__untyped__";
     const LOAD_FAILED = '<p class="empty">Couldn’t load this list. The database may be asleep: reload in a minute.</p>';
 
     const $ = id => document.getElementById(id);
@@ -845,9 +846,21 @@
 
     const shopName = url => new URL(url).hostname.replace(/^www\./, "");
 
+    // Shops end their page titles with their own name: "Dump Pouch - Airsoft Store Malta".
+    // The lists leave that part out. The stored name stays as it is.
+    function shortName(item) {
+      const link = safeHttp(item.source_url || item.url);
+      let name = String(item.name ?? "").trim();
+      if (!link) return name;
+      const shop = shopName(link), plain = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (/(^|\.)amazon\./.test(shop)) name = name.replace(/^amazon\.[a-z.]+\s*:\s*/i, "").replace(/\s*:\s*amazon\.[a-z.]+(:.*)?$/i, "");
+      const [, start, end] = name.match(/^(.+)\s[-–—|:]\s+(.+)$/) || [];
+      return end && [...shop.split("."), shop].some(part => plain(part) === plain(end)) ? start.trim() : name;
+    }
+
     // No picture, or a shop that won't serve it: the first letter stays.
     function pictureInside(item) {
-      const url = safeHttp(item.source_image_url);
+      const url = safeHttp(item.source_image_url).replace(/^http:/, "https:"); // a secure page may refuse the rest
       const letter = escapeHtml(([...String(item.name || "").trim()][0] || "?").toUpperCase());
       return url
         ? `<img src="${escapeHtml(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-letter="${letter}" onerror="this.replaceWith(this.dataset.letter)" />`
@@ -1012,7 +1025,7 @@
     function parentOptions(selected, exceptId) {
       return `<option value="">On its own</option>` + gearCache
         .filter(i => !i.parent_id && i.id !== exceptId)
-        .map(i => `<option value="${i.id}"${i.id === selected ? " selected" : ""}>${escapeHtml(i.name)}</option>`).join("");
+        .map(i => `<option value="${i.id}"${i.id === selected ? " selected" : ""}>${escapeHtml(shortName(i))}</option>`).join("");
     }
     // Fill the "Part of" dropdowns on the add forms with current top-level items.
     function populateParentPickers() {
@@ -1035,10 +1048,10 @@
       const unit = normalizePrice(item.price);
       return `
         <div class="row${qty === 0 ? " out" : ""}" data-id="${item.id}">
-          <input type="checkbox" class="select-box" aria-label="Select ${escapeHtml(item.name)}"${selectedIds.has(item.id) ? " checked" : ""} />
+          <input type="checkbox" class="select-box" aria-label="Select ${escapeHtml(shortName(item))}"${selectedIds.has(item.id) ? " checked" : ""} />
           <span class="pic" aria-hidden="true">${pictureInside(item)}</span>
           <div>
-            <button type="button" class="name">${escapeHtml(item.name)}</button>
+            <button type="button" class="name">${escapeHtml(shortName(item))}</button>
             <p class="about">${qty === 0 ? '<b class="tag">Out</b>' : ""}${escapeHtml(gearAbout(item))}</p>
           </div>
           <p class="cost">${unit !== null ? euro(unit * qty) : ""}${qty > 1 ? `<span>× ${qty}</span>` : ""}</p>
@@ -1068,18 +1081,18 @@
       // rather than disappearing.
       const topLevel = items.filter(i => !i.parent_id || !byId.has(i.parent_id));
 
-      // Top-level items are bucketed by collection; children always render
-      // with their parent, so they inherit its section.
+      // Top-level items are bucketed by collection, or by kind when they have
+      // none; children always render with their parent, so they inherit its section.
       const sections = new Map();
       topLevel.forEach(parent => {
-        const key = (parent.collection || "").trim() || UNTYPED;
+        const key = (parent.collection || "").trim() || GROUP_NAMES[parent.category] || parent.category;
         if (!sections.has(key)) sections.set(key, []);
         sections.get(key).push(parent);
       });
 
-      // Named sections alphabetically, untyped last
-      const sectionKeys = [...sections.keys()].filter(k => k !== UNTYPED).sort((a, b) => a.localeCompare(b));
-      if (sections.has(UNTYPED)) sectionKeys.push(UNTYPED);
+      // Replicas first, then alphabetically
+      const isMain = key => key === GROUP_NAMES.replica;
+      const sectionKeys = [...sections.keys()].sort((a, b) => isMain(b) - isMain(a) || a.localeCompare(b));
 
       // Drop collapse state for groups that no longer exist
       let pruned = false;
@@ -1106,7 +1119,7 @@
             <div class="children${open ? "" : " hidden"}" data-parent="${parent.id}">${children.map(gearRow).join("")}</div>` : ""}</div>`;
         }).join("");
         return `<section>
-          <h2 class="section-head">${key === UNTYPED ? "No type" : escapeHtml(key)} <span>${entries}</span><b>${euro(value)}</b></h2>
+          <h2 class="section-head">${escapeHtml(key)} <span>${entries}</span><b>${euro(value)}</b></h2>
           <div class="rows">${rows}</div>
         </section>`;
       }).join("");
@@ -1134,7 +1147,7 @@
       const parent = gearCache.find(i => i.id === item.parent_id);
 
       $("itemPic").innerHTML = pictureInside(item);
-      $("itemName").textContent = item.name;
+      $("itemName").textContent = shortName(item);
       $("itemAbout").textContent = [gearAbout(item), unit !== null ? euro(unit) + (qty > 1 ? " each" : "") : ""].filter(Boolean).join(", ");
       $("qtyValue").textContent = qty;
       $("qtyLess").disabled = qty === 0;
@@ -1282,7 +1295,7 @@
         <div class="item row${purchased ? " bought" : ""}">
           ${link ? `<a class="pic" tabindex="-1" aria-hidden="true" ${target}>${pictureInside(item)}</a>` : `<span class="pic" aria-hidden="true">${pictureInside(item)}</span>`}
           <div>
-            <h3 class="name">${escapeHtml(item.name)}</h3>
+            <h3 class="name">${escapeHtml(shortName(item))}</h3>
             <p class="about">${item.priority === "high" && !purchased ? '<b class="tag">High</b>' : ""}${about}${purchased && item.purchased_on ? `<span>Bought ${formatShortDate(item.purchased_on)}</span>` : ""}${notes ? `<span>${escapeHtml(notes)}</span>` : ""}</p>
             <div class="do">
               ${purchased ? "" : `<button type="button" data-buy="${item.id}">Mark purchased</button>`}
@@ -1334,7 +1347,7 @@
     // Mark a shopping/wishlist item as purchased, optionally copying it into Gear
     function askPurchased(id) {
       buyingId = id;
-      $("buyName").textContent = shoppingCache[id].name;
+      $("buyName").textContent = shortName(shoppingCache[id]);
       openDialog("buyDialog");
     }
 
